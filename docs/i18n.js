@@ -317,3 +317,5 @@ Object.assign(I18N.bn, {
   wiz_restore: "আগে সেটআপ করা? Google দিয়ে ফেরত আনুন",
   choose_charts: "চার্ট বাছুন", choose_charts_hint: "শিটের কোন কলাম অনুযায়ী চার্ট দেখাবে বেছে নিন। এই ট্যাবের জন্য পছন্দটা সেভ থাকবে।",
 });
+Object.assign(I18N.en, { wiz_google: "Continue with Google", wiz_google_hint: "One tap. New here? We set you up. Used it before? Your settings come back.", wiz_no_account: "Continue without an account" });
+Object.assign(I18N.bn, { wiz_google: "Google দিয়ে শুরু করুন", wiz_google_hint: "এক ট্যাপেই। নতুন হলে সেটআপ শুরু হবে, আগে ব্যবহার করে থাকলে সব সেটিংস ফিরে আসবে।", wiz_no_account: "অ্যাকাউন্ট ছাড়া শুরু করুন" });

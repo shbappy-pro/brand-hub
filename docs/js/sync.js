@@ -4,12 +4,12 @@
    New phone, cleared data, or logged out: sign in again and everything comes back.
    Google handles the email + password on its own page; this app never sees your password. */
 const SYNC_KEYS = ["token", "repo", "lang", "profile", "avatarData", "sheetUrl", "sheetKey", "sheetTab", "taskCharts",
-  "tgToken", "aiProv", "aiKey", "aiModel", "aiCtx", "featMoney", "moneyRepo", "onboarded"];
-const G_SCOPE = "https://www.googleapis.com/auth/drive.appdata openid email";
+  "tgToken", "aiProv", "aiKey", "aiModel", "aiCtx", "featMoney", "moneyRepo", "onboarded", "isOwner", "syncMoney"];
+const G_SCOPE = "https://www.googleapis.com/auth/drive.appdata openid email profile";
 const VAULT_NAME = "brandhub-vault.json";
 const GS = { token: "", exp: 0, pushT: null, quiet: false, loading: null };
 
-const gClientId = () => LS.get("gClientId") || S.profile.googleClientId || "";
+const gClientId = () => LS.get("gClientId") || S.appCfg?.googleClientId || S.profile.googleClientId || "";
 const gSignedIn = () => !!LS.get("gEmail");
 const gTokenOk = () => GS.token && Date.now() < GS.exp - 60000;
 const syncMoneyOn = () => LS.get("syncMoney", "1") === "1";
@@ -87,7 +87,7 @@ function vaultApply(v) {
 }
 
 /* sign in: restore if the cloud copy is newer (or this device is empty), else back up this device */
-async function gSignIn(btn) {
+async function gSignIn(btn, opts = {}) {
   if (DEMO) return toast(t("demo_only"));
   if (!gClientId()) { const d = $("#sec-account"); if (d) d.open = true; return toast(t("g_need_client"), 5000); }
   let tok;
@@ -97,6 +97,7 @@ async function gSignIn(btn) {
     await tok;
     const me = await gFetch("https://www.googleapis.com/oauth2/v3/userinfo");
     localStorage.setItem("gEmail", me.email || "Google");
+    if (!S.profile.name && me.name) { S.profile.name = me.name; if (me.picture && !S.avatarData) S.profile.avatar = me.picture; S.profile.updated = Date.now(); LS.set("profile", JSON.stringify(S.profile)); applyProfile(); }
     const remote = await vaultPull(), localTime = Number(localStorage.getItem("vaultUpdated") || 0);
     if (remote && (remote.vault.updated > localTime || !localStorage.getItem("token"))) {
       vaultApply(remote.vault); localStorage.setItem("gSyncedAt", String(Date.now())); localStorage.setItem("onboarded", "1");
@@ -104,7 +105,7 @@ async function gSignIn(btn) {
     }
     if (!localStorage.getItem("vaultUpdated")) localStorage.setItem("vaultUpdated", String(Date.now()));
     await vaultPush(remote?.id); toast(t("g_backed"));
-    if (S.token && !S.profile.googleClientId) { S.profile.googleClientId = gClientId(); saveProfileRemote().catch(() => {}); }
+    if (opts.after) { busy(btn, false); return opts.after(); }
   } catch (e) { toast(t("g_err") + " " + e.message, 6000); }
   busy(btn, false); gUI();
 }
@@ -141,6 +142,7 @@ function gUI() {
   const st = $("#gStatus"); if (!st) return;
   const email = LS.get("gEmail");
   $("#gClient").value = gClientId();
+  $("#gClientBox").hidden = !!(S.appCfg?.googleClientId) && !isOwner();
   $("#gSyncMoney").checked = syncMoneyOn();
   $("#gSignIn").textContent = email ? t("g_sync_now") : t("g_signin");
   $("#gSignOut").hidden = !email;
@@ -155,7 +157,10 @@ $("#gSyncMoney").onchange = (e) => { LS.set("syncMoney", e.target.checked ? "1" 
 $("#gClientSave").onclick = () => {
   const id = $("#gClient").value.trim();
   if (id && !/\.apps\.googleusercontent\.com$/.test(id)) return toast(t("g_client_bad"), 5000);
-  LS.set("gClientId", id); S.profile.googleClientId = id; LS.set("profile", JSON.stringify(S.profile));
-  if (S.token && !DEMO) saveProfileRemote().catch(() => {});
+  LS.set("gClientId", id); S.appCfg = { ...(S.appCfg || {}), googleClientId: id };
+  if (S.token && !DEMO && isOwner()) {   // share it with everyone who opens this app
+    const repo = appRepo();
+    getFile(`${APP_DIR}/app.json`, repo).then((f) => putFile(`${APP_DIR}/app.json`, b64enc(JSON.stringify({ googleClientId: id }, null, 2)), "app: Google Client ID", f?.sha, repo)).catch(() => {});
+  }
   gPreload(); toast(t("saved") + " ✅"); gUI();
 };

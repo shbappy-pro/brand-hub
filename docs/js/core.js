@@ -181,18 +181,25 @@ function applyProfile() {
 async function loadRemoteProfile() {
   if (DEMO) return;
   try {
+    // app.json = settings for everyone who opens this app (public Google Client ID)
+    const ac = await fetch("app.json", { cache: "no-store" }).then((x) => (x.ok ? x.json() : {})).catch(() => ({}));
     const r = await fetch("profile.json", { cache: "no-store" });
-    if (!r.ok) return;
-    const remote = await r.json();
-    if ((remote.updated || 0) > (S.profile.updated || 0)) {
+    const remote = r.ok ? await r.json() : {};
+    S.appCfg = { googleClientId: ac.googleClientId || remote.googleClientId || "" };
+    // profile.json is the OWNER's profile: only the owner's devices use it, other users keep their own
+    if (isOwner() && (remote.updated || 0) > (S.profile.updated || 0)) {
       S.profile = { ...DEFAULT_PROFILE, ...remote }; LS.set("profile", JSON.stringify(S.profile));
       if (remote.avatar) { S.avatarData = ""; LS.del("avatarData"); }
       applyProfile();
     }
   } catch (e) { /* offline or first run */ }
 }
+const isOwner = () => LS.get("isOwner") === "1";
+function setOwner(login) {
+  const repo = appRepo(); LS.set("isOwner", repo && login && repo.split("/")[0].toLowerCase() === login.toLowerCase() ? "1" : "0");
+}
 async function saveProfileRemote() {
-  const repo = appRepo(); if (!repo || DEMO) return;
+  const repo = appRepo(); if (!repo || DEMO || !isOwner()) return;
   const files = [];
   if (S.avatarData && S.avatarData.startsWith("data:")) {
     const ex = await getFile(`${APP_DIR}/avatar.jpg`, repo);

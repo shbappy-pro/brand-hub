@@ -61,7 +61,7 @@ $("#iconSave").onclick = async () => {
   S.profile.appName = $("#pApp").value.trim() || "Brand Hub"; S.profile.accent = draftAccent || S.profile.accent; S.profile.updated = Date.now();
   LS.set("profile", JSON.stringify(S.profile)); applyProfile();
   const repo = appRepo();
-  if (DEMO || !repo || !S.token) return toast(t("saved_on_phone") + " ✅");
+  if (DEMO || !repo || !S.token || !isOwner()) return toast(t("saved_on_phone") + " ✅");
   if (!(await ask(t("update_icon_q"), t("update_icon_body"), t("update")))) return;
   saveProfileRemote().catch(() => {});
   const btn = $("#iconSave"); busy(btn, true, t("saving"));
@@ -85,7 +85,7 @@ $("#sSave").onclick = async () => {
   const typed = $("#sRepo").value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, "");
   S.repo = typed; typed ? LS.set("repo", typed) : LS.del("repo");
   const btn = $("#sSave"); busy(btn, true, t("checking"));
-  try { const me = await gh("GET", "/user"); await getRepos(true); $("#sRepo").value = S.repo || ""; $("#sResult").textContent = `✅ ${t("connected_as", { u: me.login })}${S.repo ? ` · ${t("nav_autopost")}: ${S.repo}` : ""}`; }
+  try { const me = await gh("GET", "/user"); setOwner(me.login); await getRepos(true); $("#sRepo").value = S.repo || ""; $("#sResult").textContent = `✅ ${t("connected_as", { u: me.login })}${S.repo ? ` · ${t("nav_autopost")}: ${S.repo}` : ""}`; }
   catch (e) { $("#sResult").textContent = "❌ " + explain(e); }
   busy(btn, false);
 };
@@ -182,8 +182,8 @@ function wizard(step = 0) {
     box.innerHTML = `${steps}<div class="logo-mark">BH</div><h1>${t("wiz_hi")}</h1><p class="muted" style="font-size:15px">${t("wiz_intro")}</p>
       <div class="features"><div><span>🚀</span>${t("feat_brand")}</div><div><span>🔔</span>${t("feat_notify")}</div><div><span>📋</span>${t("feat_work")}</div><div><span>✨</span>${t("feat_ai")}</div><div style="opacity:.7"><span>🧩</span>${t("feat_extras")}</div></div>
       <div class="seg" style="margin-top:20px"><button data-l="en" class="${S.lang === "en" ? "on" : ""}">English</button><button data-l="bn" class="${S.lang === "bn" ? "on" : ""}">বাংলা</button></div>
-      <button class="btn pri" id="wNext">${t("get_started")}</button>${gClientId() ? `<button class="btn sec" id="wRestore" style="margin-top:10px">☁️ ${t("wiz_restore")}</button>` : ""}<button class="btn sec" id="wDemo" style="margin-top:10px">${t("try_demo")}</button>`;
-    if ($("#wRestore")) $("#wRestore").onclick = () => gSignIn($("#wRestore"));
+      ${gClientId() ? `<button class="btn pri" id="wGoogle"><b style="font:700 16px Poppins,sans-serif">G</b>&nbsp; ${t("wiz_google")}</button><p class="muted center" style="margin:6px 0 4px">${t("wiz_google_hint")}</p><button class="btn sec" id="wNext">${t("wiz_no_account")}</button>` : `<button class="btn pri" id="wNext">${t("get_started")}</button>`}<button class="btn sec" id="wDemo" style="margin-top:10px">${t("try_demo")}</button>`;
+    if ($("#wGoogle")) $("#wGoogle").onclick = () => gSignIn($("#wGoogle"), { after: () => wizard(1) });
     box.querySelectorAll("[data-l]").forEach((b) => b.onclick = () => { S.lang = b.dataset.l; LS.set("lang", S.lang); applyI18n(); wizard(0); });
     $("#wNext").onclick = () => wizard(1); $("#wDemo").onclick = () => { location.search = "?demo"; };
   } else if (step === 1) {
@@ -210,7 +210,7 @@ function wizard(step = 0) {
       const btn = $("#wNext"); S.token = $("#wTok").value.trim(); if (!S.token) return toast(t("need_token"));
       busy(btn, true, t("checking"));
       try {
-        const me = await gh("GET", "/user"); LS.set("token", S.token); await getRepos(true);
+        const me = await gh("GET", "/user"); LS.set("token", S.token); setOwner(me.login); await getRepos(true);
         $("#wMsg").textContent = "✅ " + t("connected_as", { u: me.login });
         saveProfileRemote().catch(() => {});
         LS.set("onboarded", "1"); await sleep(700); W.classList.remove("on"); go("home");
