@@ -15,7 +15,7 @@ function loadSettings() {
   $("#sToken").value = DEMO ? "" : S.token; $("#sRepo").value = S.repo;
   $("#shUrl").value = DEMO ? "" : S.sheet.url; $("#shKey").value = DEMO ? "" : S.sheet.key;
   $("#tgToken").value = LS.get("tgToken");
-  drawIcon(); renderLinks(); loadMoneySettings(); loadAISettings();
+  drawIcon(); renderLinks(); loadMoneySettings(); loadAISettings(); gUI(); gPreload();
   $("#featMoney").checked = FEAT.money; $("#sec-money").hidden = !FEAT.money;
   const st = $("#stConn"), n = [S.token, S.sheet.url, LS.get("tgToken")].filter(Boolean).length;
   st.textContent = `${n}/3`; st.className = "state" + (n ? " ok" : "");
@@ -176,13 +176,14 @@ $("#resetBtn").onclick = async () => {
 const TOKEN_URL = "https://github.com/settings/personal-access-tokens/new?name=Brand+Hub+app&description=Phone+app+for+my+repos&expires_in=366"
   + "&actions=write&contents=write&issues=write&workflows=write&variables=write&pages=read&deployments=read&metadata=read";
 function wizard(step = 0) {
-  const W = $("#wizard"), box = $("#wizInner"); W.classList.add("on");
+  const W = $("#wizard"), box = $("#wizInner"); W.classList.add("on"); S.wizStep = step;
   const steps = `<div class="steps">${[0, 1, 2].map((i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div>`;
   if (step === 0) {
     box.innerHTML = `${steps}<div class="logo-mark">BH</div><h1>${t("wiz_hi")}</h1><p class="muted" style="font-size:15px">${t("wiz_intro")}</p>
       <div class="features"><div><span>🚀</span>${t("feat_brand")}</div><div><span>🔔</span>${t("feat_notify")}</div><div><span>📋</span>${t("feat_work")}</div><div><span>✨</span>${t("feat_ai")}</div><div style="opacity:.7"><span>🧩</span>${t("feat_extras")}</div></div>
       <div class="seg" style="margin-top:20px"><button data-l="en" class="${S.lang === "en" ? "on" : ""}">English</button><button data-l="bn" class="${S.lang === "bn" ? "on" : ""}">বাংলা</button></div>
-      <button class="btn pri" id="wNext">${t("get_started")}</button><button class="btn sec" id="wDemo" style="margin-top:10px">${t("try_demo")}</button>`;
+      <button class="btn pri" id="wNext">${t("get_started")}</button>${gClientId() ? `<button class="btn sec" id="wRestore" style="margin-top:10px">☁️ ${t("wiz_restore")}</button>` : ""}<button class="btn sec" id="wDemo" style="margin-top:10px">${t("try_demo")}</button>`;
+    if ($("#wRestore")) $("#wRestore").onclick = () => gSignIn($("#wRestore"));
     box.querySelectorAll("[data-l]").forEach((b) => b.onclick = () => { S.lang = b.dataset.l; LS.set("lang", S.lang); applyI18n(); wizard(0); });
     $("#wNext").onclick = () => wizard(1); $("#wDemo").onclick = () => { location.search = "?demo"; };
   } else if (step === 1) {

@@ -293,3 +293,27 @@ Object.assign(I18N.bn, {
   money_on_toast: "টাকার হিসাব চালু হয়েছে। হোমে আর + মেনুতে পাবেন।", money_off_toast: "টাকার হিসাব লুকানো হয়েছে।",
   wiz_hi: "আপনার ব্র্যান্ড, এক অ্যাপে", wiz_intro: "GitHub প্রজেক্ট, অটো পোস্ট আর কাজের লগ এক জায়গা থেকে চালান। সম্পূর্ণ ফ্রি, ডেটা আপনার কাছেই থাকে।",
 });
+
+/* v4: Google sync, chart chooser */
+Object.assign(I18N.en, {
+  account_sync: "Google account & sync", g_hint: "Sign in with Google to keep all your settings (tokens, sheet link, AI key, profile) in your own Google Drive. On a new phone, or after clearing data, sign in again and everything comes back. Google asks for your password on its own page; this app never sees it.",
+  g_signin: "Sign in with Google", g_sync_now: "Sync now", g_signout: "Sign out of Google", g_status_off: "Not signed in. Settings are only on this device.",
+  g_status_on: "Synced to Google · {a}", g_pending: "Changes waiting. Tap Sync now to back them up.", g_sync_money: "Also sync money data", g_sync_money_hint: "Income, expenses, budget and bills",
+  g_client_title: "One-time setup: Google Client ID", g_client_hint: "Google needs a free Client ID for this app. Create it once in Google Cloud (see the guide), paste it here and save. It is saved to your app so every device knows it.",
+  g_client_bad: "That doesn't look like a Client ID. It ends with .apps.googleusercontent.com", g_need_client: "First add your Google Client ID in Me → Google account & sync.",
+  g_loading: "Google is still loading. Tap again in a second.", g_cancelled: "Google sign-in was closed.", g_expired: "Google access expired. Tap Sync now.", g_err: "Google sync failed:",
+  g_restored: "Your settings are back ✅", g_backed: "Backed up to Google ✅", g_signed_out: "Signed out of Google. Your settings stay on this device.",
+  wiz_restore: "Already set up? Restore with Google",
+  choose_charts: "Choose charts", choose_charts_hint: "Pick which sheet columns get a breakdown chart. Your choice is saved for this tab.",
+});
+Object.assign(I18N.bn, {
+  account_sync: "Google অ্যাকাউন্ট ও সিঙ্ক", g_hint: "Google দিয়ে লগইন করলে আপনার সব সেটিংস (token, শিট লিংক, AI key, প্রোফাইল) আপনার নিজের Google Drive-এ সেভ থাকবে। নতুন ফোনে বা ডেটা মুছে গেলে আবার লগইন করলেই সব ফিরে আসবে। পাসওয়ার্ড দেবেন Google-এর নিজের পাতায়, অ্যাপ সেটা দেখে না।",
+  g_signin: "Google দিয়ে লগইন", g_sync_now: "এখনই সিঙ্ক", g_signout: "Google থেকে লগআউট", g_status_off: "লগইন করা নেই। সেটিংস শুধু এই ডিভাইসে আছে।",
+  g_status_on: "Google-এ সিঙ্ক হয়েছে · {a}", g_pending: "কিছু পরিবর্তন বাকি। ব্যাকআপ নিতে 'এখনই সিঙ্ক' চাপুন।", g_sync_money: "টাকার হিসাবও সিঙ্ক করুন", g_sync_money_hint: "আয়, খরচ, বাজেট আর বিল",
+  g_client_title: "একবারের সেটআপ: Google Client ID", g_client_hint: "এই অ্যাপের জন্য Google-এর একটা ফ্রি Client ID লাগে। Google Cloud-এ একবার বানিয়ে (গাইড দেখুন) এখানে পেস্ট করে সেভ করুন। এটা অ্যাপে সেভ থাকে, তাই সব ডিভাইস নিজে থেকেই পায়।",
+  g_client_bad: "এটা Client ID মনে হচ্ছে না। শেষে .apps.googleusercontent.com থাকে।", g_need_client: "আগে আমি → Google অ্যাকাউন্ট ও সিঙ্ক-এ Client ID দিন।",
+  g_loading: "Google এখনো লোড হচ্ছে। এক সেকেন্ড পর আবার চাপুন।", g_cancelled: "Google লগইন বন্ধ করা হয়েছে।", g_expired: "Google-এর অনুমতির মেয়াদ শেষ। 'এখনই সিঙ্ক' চাপুন।", g_err: "Google সিঙ্ক হয়নি:",
+  g_restored: "আপনার সেটিংস ফিরে এসেছে ✅", g_backed: "Google-এ ব্যাকআপ হয়েছে ✅", g_signed_out: "Google থেকে লগআউট হয়েছে। সেটিংস এই ডিভাইসে থেকে গেছে।",
+  wiz_restore: "আগে সেটআপ করা? Google দিয়ে ফেরত আনুন",
+  choose_charts: "চার্ট বাছুন", choose_charts_hint: "শিটের কোন কলাম অনুযায়ী চার্ট দেখাবে বেছে নিন। এই ট্যাবের জন্য পছন্দটা সেভ থাকবে।",
+});

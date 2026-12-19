@@ -9,10 +9,10 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
 const LS = {
   get: (k, d = "") => localStorage.getItem((DEMO ? "demo_" : "") + k) ?? d,
-  set: (k, v) => localStorage.setItem((DEMO ? "demo_" : "") + k, v),
-  del: (k) => localStorage.removeItem((DEMO ? "demo_" : "") + k),
+  set: (k, v) => { localStorage.setItem((DEMO ? "demo_" : "") + k, v); window.onLSChange?.(k); },
+  del: (k) => { localStorage.removeItem((DEMO ? "demo_" : "") + k); window.onLSChange?.(k); },
 };
-const DEFAULT_PROFILE = { name: "", title: "", appName: "Brand Hub", accent: "#C8FF00", linkedin: "", site: "", avatar: "", updated: 0 };
+const DEFAULT_PROFILE = { name: "", title: "", appName: "Brand Hub", accent: "#C8FF00", linkedin: "", site: "", avatar: "", googleClientId: "", updated: 0 };
 const S = {
   token: LS.get("token"), repo: LS.get("repo"), branch: "main", lang: LS.get("lang", "en"),
   profile: { ...DEFAULT_PROFILE, ...JSON.parse(LS.get("profile", "{}")) },

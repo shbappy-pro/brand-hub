@@ -44,19 +44,24 @@ function analyze(d) {
   });
   let dateCol = info.find((c) => c.isDate && /date|day|তারিখ/i.test(c.h)) || info.find((c) => c.isDate);
   const freeText = (h) => /desc|note|detail|remark|link|url|title|task|comment/i.test(h) && !/categ|type|status|project|assign/i.test(h);
-  const cats = info.filter((c) => c !== dateCol && !c.isNum && c.h && !freeText(c.h) && c.distinct.length >= 2 && c.distinct.length <= 20 && c.filled >= n * 0.5 && c.avgLen < 40)
+  const WEEKDAY = /^(sat|sun|mon|tue|wed|thu|fri)[a-z]*\.?$|^(শনি|রবি|সোম|মঙ্গল|বুধ|বৃহস্পতি|শুক্র)(বার)?$/i;
+  const MONTHNAME = /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(\s+\d{2,4})?$/i;
+  const timeCol = (c) => /calendar|weekday|day name|^day$|week|month|year|বার|মাস|সপ্তাহ/i.test(c.h) || (c.distinct.length && c.distinct.every((v) => WEEKDAY.test(v) || MONTHNAME.test(v)));
+  const allCats = info.filter((c) => c !== dateCol && !c.isNum && c.h && !freeText(c.h) && c.distinct.length >= 2 && c.distinct.length <= 20 && c.filled >= n * 0.5 && c.avgLen < 40)
     .sort((a, b) => (/categ|project|assign|status|type|client|brand/i.test(b.h) ? 1 : 0) - (/categ|project|assign|status|type|client|brand/i.test(a.h) ? 1 : 0));
+  const chosen = JSON.parse(LS.get("taskCharts", "{}"))[d.tab];
+  const cats = chosen ? allCats.filter((c) => chosen.includes(c.h)) : allCats.filter((c) => !timeCol(c)).slice(0, 3);
   const now = new Date(), sod = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const sow = new Date(sod); sow.setDate(sod.getDate() - ((sod.getDay() + 6) % 7));
+  const sow = new Date(sod); sow.setDate(sod.getDate() - ((sod.getDay() + 1) % 7)); // week starts Saturday (Bangladesh)
   const dates = dateCol ? col(dateCol.i).map(parseDate) : [];
   const inRange = (from) => dates.filter((x) => x && x >= from).length;
   const months = [...Array(6)].map((_, k) => new Date(now.getFullYear(), now.getMonth() - 5 + k, 1));
   const perMonth = months.map((m) => dates.filter((x) => x && x.getFullYear() === m.getFullYear() && x.getMonth() === m.getMonth()).length);
-  const breakdowns = cats.slice(0, 3).map((c) => {
+  const breakdowns = cats.map((c) => {
     const cnt = {}; col(c.i).forEach((v) => { if (v) cnt[v] = (cnt[v] || 0) + 1; });
     return { col: c.h, items: Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 6) };
   });
-  return { info, dateCol, cats, freeText, total: n, today: dateCol ? dates.filter((x) => x && x >= sod).length : 0, week: dateCol ? inRange(sow) : 0,
+  return { info, dateCol, cats, allCats, freeText, total: n, today: dateCol ? dates.filter((x) => x && x >= sod).length : 0, week: dateCol ? inRange(sow) : 0,
     month: dateCol ? inRange(new Date(now.getFullYear(), now.getMonth(), 1)) : n, months, perMonth, breakdowns };
 }
 async function loadTasks() {
@@ -73,6 +78,8 @@ async function loadTasks() {
       options: { scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { precision: 0 } } } } });
     $("#taskBreakdowns").innerHTML = a.breakdowns.map((b) => { const tot = b.items.reduce((s, x) => s + x[1], 0) || 1;
       return `<div class="card"><h3>${t("by_x", { x: esc(b.col) })}</h3><div class="brk">${b.items.map(([v, c], i) => `<div class="it"><div class="row"><span class="dot" style="color:${CAT_COLORS[i % CAT_COLORS.length]}"></span><span class="sp clip" style="font-size:13.5px">${esc(v)}</span><span class="muted">${Math.round((c / tot) * 100)}%</span><b class="amt" style="min-width:30px;text-align:right">${numLoc(c)}</b></div><div class="bar thin"><i style="width:${(c / b.items[0][1]) * 100}%;background:${CAT_COLORS[i % CAT_COLORS.length]}"></i></div></div>`).join("")}</div></div>`; }).join("");
+    $("#taskBreakdowns").insertAdjacentHTML("beforeend", `<button class="btn sec small" id="taskCharts" style="margin:0 0 12px">⚙ ${t("choose_charts")}</button>`);
+    $("#taskCharts").onclick = () => chooseCharts(d, a);
     const show = a.info.filter((c) => c.filled && !c.isNum).slice(0, 3);
     $("#taskRecent").innerHTML = d.rows.slice(-8).reverse().map((r) => `<div class="item"><span class="emoji">📝</span><div class="sp"><div class="clip"><b>${esc(r[show[1]?.i ?? 0] || r[0])}</b></div><div class="muted clip">${show.filter((_, k) => k !== 1).map((c) => esc(r[c.i])).filter(Boolean).join(" · ")}</div></div></div>`).join("") || `<div class="empty">–</div>`;
   } catch (e) {
@@ -112,4 +119,15 @@ async function openTaskSheet() {
       catch (e) { toast(e.message, 5000); busy(btn, false); }
     };
   } catch (e) { $("#sheetBody").innerHTML = `<p>⚠️ ${esc(e.message)}</p>`; }
+}
+
+/* pick which columns get a breakdown chart (saved per tab) */
+function chooseCharts(d, a) {
+  const saved = JSON.parse(LS.get("taskCharts", "{}")), cur = new Set(a.cats.map((c) => c.h));
+  openSheet(t("choose_charts"), `<p class="muted" style="margin-top:0">${t("choose_charts_hint")}</p>` +
+    a.allCats.map((c, i) => `<div class="row" style="padding:12px 0;border-top:1px solid var(--line)"><span class="sp"><b>${esc(c.h)}</b><span class="muted" style="display:block">${esc(c.distinct.slice(0, 4).join(", "))}${c.distinct.length > 4 ? "…" : ""}</span></span><label class="toggle"><input type="checkbox" data-col="${i}" ${cur.has(c.h) ? "checked" : ""}><span></span></label></div>`).join("") +
+    `<button class="btn pri" id="ccSave" style="margin-top:14px">${t("save")}</button><button class="btn sec" id="ccAuto">${t("auto_pick")}</button>`, (box) => {
+    $("#ccSave").onclick = () => { saved[d.tab] = [...box.querySelectorAll("[data-col]:checked")].map((x) => a.allCats[x.dataset.col].h); LS.set("taskCharts", JSON.stringify(saved)); closeSheet(); loadTasks(); };
+    $("#ccAuto").onclick = () => { delete saved[d.tab]; LS.set("taskCharts", JSON.stringify(saved)); closeSheet(); loadTasks(); };
+  });
 }
