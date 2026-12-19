@@ -1,0 +1,29 @@
+name: Notify updates
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # every 10 minutes (GitHub may run it a few minutes late)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notify
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: Send Telegram alerts for finished runs
+        env:
+          NOTIFY_GH_TOKEN: ${{ secrets.NOTIFY_GH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NOTIFY_ONLY_FAILURES: ${{ vars.NOTIFY_ONLY_FAILURES }}
+          NOTIFY_SKIP: ${{ vars.NOTIFY_SKIP }}
+        run: python src/notify.py
