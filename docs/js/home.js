@@ -86,7 +86,7 @@ function renderAttention(list) {
 /* ---------- other apps in the family (separate apps, same Google login) ---------- */
 const OTHER_APPS = [
   { id: "taka", icon: "৳", name: "app_taka", sub: "app_taka_sub", path: "taka/" },
-  { id: "worklog", icon: "📋", name: "app_worklog", sub: "app_worklog_sub", path: "", soon: true },
+  { id: "worklog", icon: "📋", name: "app_worklog", sub: "app_worklog_sub", path: "work-log/" },
 ];
 function otherAppUrl(a) { if (!a.path) return ""; const h = location.hostname; return h.endsWith(".github.io") ? `${location.origin}/${a.path}` : `https://shbappy-pro.github.io/${a.path}`; }
 function renderOtherApps(sel = "#otherApps") {
