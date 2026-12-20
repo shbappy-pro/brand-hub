@@ -319,3 +319,72 @@ Object.assign(I18N.bn, {
 });
 Object.assign(I18N.en, { wiz_google: "Continue with Google", wiz_google_hint: "One tap. New here? We set you up. Used it before? Your settings come back.", wiz_no_account: "Continue without an account" });
 Object.assign(I18N.bn, { wiz_google: "Google দিয়ে শুরু করুন", wiz_google_hint: "এক ট্যাপেই। নতুন হলে সেটআপ শুরু হবে, আগে ব্যবহার করে থাকলে সব সেটিংস ফিরে আসবে।", wiz_no_account: "অ্যাকাউন্ট ছাড়া শুরু করুন" });
+Object.assign(I18N.en, {
+  connect_gemini: "Connect my Gemini (free)", ai_builtin_on: "Free AI is on", ai_no_shared: "Shared AI isn't set up for this app yet.", ai_shared_down: "The shared AI didn't answer. Try again in a minute.",
+  cg_1: "Tap Open AI Studio. You're already signed in with Google there.", cg_2: "Tap Create API key, then Copy.", cg_3: "Come back here and tap Paste key. Done.",
+  cg_open: "Open AI Studio", cg_paste: "Paste key", cg_note: "The key stays on this device and in your Google sync. Your own free Gemini limits apply.",
+  cg_bad: "That isn't a Gemini key. Copy the key that starts with AIza.", cg_manual: "Allow paste, or long-press the box below and paste.", cg_done: "Your Gemini is connected ✅",
+  ai_shared_title: "Shared AI for everyone (owner)", ai_shared_hint: "Deploy ai-proxy/Code.gs as a web app with your free Gemini key, paste its URL here and save. Everyone who opens this app then gets AI with no setup, within the daily limits you set.",
+  ai_proxy_bad: "That isn't the Brand Hub AI script URL. It ends with /exec.", ai_proxy_saved: "Shared AI is on for everyone.",
+  ai_setup_short: "Connect your free Gemini in 3 taps, or use the ↗ buttons below to ask in ChatGPT, Claude or Gemini with your own account.",
+});
+Object.assign(I18N.bn, {
+  connect_gemini: "আমার Gemini যুক্ত করুন (ফ্রি)", ai_builtin_on: "ফ্রি AI চালু", ai_no_shared: "এই অ্যাপে শেয়ার করা AI এখনো সেট করা হয়নি।", ai_shared_down: "শেয়ার করা AI উত্তর দেয়নি। এক মিনিট পর আবার চেষ্টা করুন।",
+  cg_1: "'AI Studio খুলুন' চাপুন। সেখানে আপনার Google লগইন আগে থেকেই আছে।", cg_2: "Create API key চেপে Copy চাপুন।", cg_3: "এখানে ফিরে 'Key পেস্ট করুন' চাপুন। ব্যাস।",
+  cg_open: "AI Studio খুলুন", cg_paste: "Key পেস্ট করুন", cg_note: "Key শুধু এই ডিভাইস আর আপনার Google সিঙ্কে থাকে। আপনার নিজের ফ্রি Gemini সীমা প্রযোজ্য।",
+  cg_bad: "এটা Gemini key না। AIza দিয়ে শুরু হওয়া key কপি করুন।", cg_manual: "পেস্টের অনুমতি দিন, অথবা নিচের ঘরে চেপে ধরে পেস্ট করুন।", cg_done: "আপনার Gemini যুক্ত হয়েছে ✅",
+  ai_shared_title: "সবার জন্য শেয়ার করা AI (মালিক)", ai_shared_hint: "ai-proxy/Code.gs আপনার ফ্রি Gemini key দিয়ে web app হিসেবে deploy করুন, URL এখানে দিয়ে সেভ করুন। তারপর যে-ই অ্যাপ খুলবে, কোনো সেটআপ ছাড়াই AI পাবে, আপনার দেওয়া দৈনিক সীমার মধ্যে।",
+  ai_proxy_bad: "এটা Brand Hub AI স্ক্রিপ্টের URL না। শেষে /exec থাকে।", ai_proxy_saved: "সবার জন্য শেয়ার করা AI চালু হয়েছে।",
+  ai_setup_short: "৩ ট্যাপে আপনার ফ্রি Gemini যুক্ত করুন, অথবা নিচের ↗ বাটন দিয়ে নিজের অ্যাকাউন্টে ChatGPT, Claude বা Gemini-তে জিজ্ঞেস করুন।",
+});
+Object.assign(I18N.en, { ai_builtin_on: "Free AI · no login", ai_free_note: "Runs on free public AI. Don't share passwords or private details.", ai_free_busy: "The free AI is busy right now. Wait a few seconds and ask again, or use the ↗ buttons below.", connect_gemini_adv: "Use my own Gemini key (optional)", ai_setup_hint: "AI works for everyone with no login and no key. Optional: use your own key for a specific provider." });
+Object.assign(I18N.bn, { ai_builtin_on: "ফ্রি AI · লগইন ছাড়া", ai_free_note: "ফ্রি পাবলিক AI দিয়ে চলে। পাসওয়ার্ড বা গোপন তথ্য দেবেন না।", ai_free_busy: "ফ্রি AI এখন ব্যস্ত। কয়েক সেকেন্ড পর আবার জিজ্ঞেস করুন, অথবা নিচের ↗ বাটন ব্যবহার করুন।", connect_gemini_adv: "নিজের Gemini key ব্যবহার করুন (ঐচ্ছিক)", ai_setup_hint: "সবার জন্য AI লগইন বা key ছাড়াই কাজ করে। চাইলে নির্দিষ্ট প্রোভাইডারের জন্য নিজের key দিতে পারেন।" });
+
+/* v8: GitHub-first Brand Hub; money and work log are separate apps */
+Object.assign(I18N.en, {
+  other_apps: "Other apps", app_taka: "Taka · Money", app_taka_sub: "Income, expenses, loans, DPS", app_worklog: "Work Log", app_worklog_sub: "Office task log from Google Sheets", coming_soon: "coming soon",
+  nav_ai: "AI", q_aipost: "Write a post with AI", q_aipost_sub: "Idea to draft in seconds", q_preview_sub: "See tomorrow's AI post",
+  ai_s6: "Which of my GitHub projects should I show off on LinkedIn this week?", ai_s7: "Give me a 4-week content calendar for my personal brand",
+  wiz_intro: "Control your GitHub projects, auto posts and personal brand from one place. Free, and your data stays yours.",
+});
+Object.assign(I18N.bn, {
+  other_apps: "অন্য অ্যাপ", app_taka: "টাকা · হিসাব", app_taka_sub: "আয়, খরচ, ধার-দেনা, DPS", app_worklog: "Work Log", app_worklog_sub: "Google Sheet-এ অফিসের টাস্ক লগ", coming_soon: "শীঘ্রই আসছে",
+  nav_ai: "AI", q_aipost: "AI দিয়ে পোস্ট লেখো", q_aipost_sub: "আইডিয়া থেকে খসড়া, সেকেন্ডে", q_preview_sub: "কালকের AI পোস্ট দেখুন",
+  ai_s6: "এই সপ্তাহে LinkedIn-এ আমার কোন GitHub প্রজেক্ট দেখানো উচিত?", ai_s7: "আমার পার্সোনাল ব্র্যান্ডের জন্য ৪ সপ্তাহের কনটেন্ট ক্যালেন্ডার বানাও",
+  wiz_intro: "GitHub প্রজেক্ট, অটো পোস্ট আর পার্সোনাল ব্র্যান্ড এক জায়গা থেকে চালান। সম্পূর্ণ ফ্রি, ডেটা আপনার কাছেই থাকে।",
+});
+Object.assign(I18N.en, { ai_demo_reply: "Here are 3 post ideas for this week (demo reply):\n• **Before/after** of a recent design, with the one change that made the difference.\n• **A tool tip:** the CapCut shortcut that saves you 10 minutes per reel.\n• **A lesson** from a client project, ending with a question to your audience." });
+Object.assign(I18N.bn, { ai_demo_reply: "এই সপ্তাহের ৩টা পোস্ট আইডিয়া (ডেমো উত্তর):\n• সাম্প্রতিক একটা ডিজাইনের **আগে/পরে**, আর কোন একটা পরিবর্তনে পার্থক্যটা এলো।\n• **টুল টিপ:** CapCut-এর যে শর্টকাট প্রতি রিলে ১০ মিনিট বাঁচায়।\n• ক্লায়েন্ট প্রজেক্ট থেকে একটা **শিক্ষা**, শেষে পাঠকের জন্য একটা প্রশ্ন।" });
+/* v9: Facebook Pages + Instagram */
+Object.assign(I18N.en, {
+  inbox: "Inbox", post_to: "Post to", channels: "Channels", pick_channel: "Pick at least one channel.",
+  ig_needs_image: "Instagram needs a photo. Add an image or untick Instagram.", post_to_list: "This will go live now on: {l}", posting: "Posting…", posted_to: "Posted to {l}",
+  meta_hint: "Manage your Facebook Pages and the Instagram accounts linked to them. Set up the Meta bridge once (see the guide), then paste its link and key here.",
+  meta_url: "Meta bridge link", meta_connect: "Connect with Facebook", meta_paste_title: "Login button not working? Use a token instead",
+  meta_paste_hint: "Get a User token from Meta's Graph API Explorer with the page permissions ticked, and paste it here. It is sent once to your bridge and never saved on this phone.",
+  meta_use_token: "Use this token", meta_not_set: "Set up the Meta bridge first (Me → Connections).", meta_bad_reply: "The bridge didn't reply properly. Check the link.",
+  meta_ok: "Bridge works. Now tap Connect with Facebook.", meta_ok_connected: "Bridge works and your pages are connected.", meta_need_app: "Add your Meta App ID first (from developers.facebook.com).",
+  meta_connected: "Connected {n} page(s)", meta_not_connected: "Bridge is ready. Tap Connect with Facebook to add your pages.",
+  meta_auto_hint: "Auto-share: each day's LinkedIn post is also shared to the accounts switched on below.", no_ig_linked: "No Instagram linked to this page",
+  share_now: "Share today's post now", share_now_q: "Share today's post now?", share_now_body: "Today's LinkedIn post will be posted to every Facebook / Instagram account switched on above.",
+  refresh: "Refresh", meta_off_hint: "Connect Facebook Pages and Instagram to post and reply from here.", ch_li_daily: "Daily auto post", ch_auto_share: "auto-shares daily post", ch_manual: "manual only",
+  on: "On", off: "Off", n_followers: "{n} followers", followers: "followers", n_posts: "{n} posts", last_shared: "Shared {d}", share_failed: "Couldn't share to {w}",
+  inbox_setup: "Connect your Facebook Pages and Instagram to see new comments here and reply in one place.", inbox_empty: "No new comments. All caught up!",
+  reply: "Reply", ai_draft: "AI draft", send_reply: "Send reply", send_reply_q: "Send this reply publicly?", replied: "Reply sent", n_replies: "{n} replies",
+});
+Object.assign(I18N.bn, {
+  inbox: "ইনবক্স", post_to: "কোথায় পোস্ট হবে", channels: "চ্যানেল", pick_channel: "অন্তত একটা চ্যানেল বাছুন।",
+  ig_needs_image: "Instagram-এ ছবি লাগে। একটা ছবি দিন অথবা Instagram-এর টিক তুলে দিন।", post_to_list: "এখনই এগুলোতে পোস্ট হবে: {l}", posting: "পোস্ট হচ্ছে…", posted_to: "পোস্ট হয়েছে: {l}",
+  meta_hint: "আপনার Facebook Page আর তার সাথে যুক্ত Instagram এখান থেকে চালান। একবার Meta bridge সেটআপ করুন (গাইড দেখুন), তারপর তার লিংক আর key এখানে দিন।",
+  meta_url: "Meta bridge লিংক", meta_connect: "Facebook দিয়ে কানেক্ট করুন", meta_paste_title: "লগইন বাটন কাজ না করলে টোকেন দিয়ে করুন",
+  meta_paste_hint: "Meta-র Graph API Explorer থেকে পেজের পারমিশন টিক দিয়ে একটা User token নিন, এখানে পেস্ট করুন। এটা একবার আপনার bridge-এ যায়, ফোনে সেভ হয় না।",
+  meta_use_token: "এই টোকেন ব্যবহার করুন", meta_not_set: "আগে Meta bridge সেটআপ করুন (আমি → কানেকশন)।", meta_bad_reply: "Bridge ঠিকমতো উত্তর দেয়নি। লিংকটা চেক করুন।",
+  meta_ok: "Bridge কাজ করছে। এবার Facebook দিয়ে কানেক্ট চাপুন।", meta_ok_connected: "Bridge কাজ করছে, পেজগুলোও কানেক্টেড।", meta_need_app: "আগে Meta App ID দিন (developers.facebook.com থেকে)।",
+  meta_connected: "{n}টা পেজ কানেক্ট হয়েছে", meta_not_connected: "Bridge রেডি। পেজ যোগ করতে Facebook দিয়ে কানেক্ট চাপুন।",
+  meta_auto_hint: "অটো শেয়ার: প্রতিদিনের LinkedIn পোস্ট নিচে চালু করা অ্যাকাউন্টগুলোতেও যাবে।", no_ig_linked: "এই পেজে কোনো Instagram যুক্ত নেই",
+  share_now: "আজকের পোস্ট এখনই শেয়ার", share_now_q: "আজকের পোস্ট এখনই শেয়ার করবেন?", share_now_body: "আজকের LinkedIn পোস্ট উপরে চালু থাকা সব Facebook / Instagram-এ পোস্ট হবে।",
+  refresh: "রিফ্রেশ", meta_off_hint: "Facebook Page আর Instagram কানেক্ট করলে এখান থেকেই পোস্ট আর রিপ্লাই করতে পারবেন।", ch_li_daily: "প্রতিদিন অটো পোস্ট", ch_auto_share: "দৈনিক পোস্ট অটো শেয়ার", ch_manual: "শুধু ম্যানুয়াল",
+  on: "চালু", off: "বন্ধ", n_followers: "{n} ফলোয়ার", followers: "ফলোয়ার", n_posts: "{n} পোস্ট", last_shared: "শেয়ার: {d}", share_failed: "{w}-এ শেয়ার হয়নি",
+  inbox_setup: "Facebook Page আর Instagram কানেক্ট করলে নতুন কমেন্ট এখানে দেখবেন, এক জায়গা থেকেই রিপ্লাই দেবেন।", inbox_empty: "নতুন কোনো কমেন্ট নেই। সব দেখা শেষ!",
+  reply: "রিপ্লাই", ai_draft: "AI খসড়া", send_reply: "রিপ্লাই পাঠান", send_reply_q: "এই রিপ্লাই পাবলিকলি পাঠাবেন?", replied: "রিপ্লাই গেছে", n_replies: "{n}টা রিপ্লাই",
+});

@@ -295,3 +295,15 @@ html[lang=bn] .sec b{letter-spacing:0;font-size:14px}
 .app{display:flex;align-items:center;gap:12px;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;text-align:left;width:100%;min-height:60px}
 .app small{display:block;color:var(--muted);font-size:12px}
 .app.off{opacity:.55}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px}
+.chiprow label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--glass);border-radius:99px;padding:8px 12px;font-size:13px;cursor:pointer;min-height:40px}
+.chiprow input{accent-color:var(--acc);width:16px;height:16px}
+.chiprow label:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.ch{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.ch:first-of-type{border-top:0}
+.ch .logo{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font:700 15px Poppins,sans-serif;flex:none;color:#fff}
+.logo.li{background:#0A66C2}.logo.fb{background:#1877F2}.logo.ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)}
+.cmt{padding:12px 0;border-top:1px solid var(--line)}.cmt:first-child{border-top:0}
+.cmt .who{font-weight:600;font-size:14px}.cmt .txt{margin:4px 0 6px;white-space:pre-wrap}
+.cmt .ctx{font-size:12px;color:var(--muted)}
+.cmt textarea{min-height:70px;margin-top:8px}

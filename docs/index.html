@@ -16,7 +16,6 @@
 <header id="top">
   <button class="avatar" id="meBtn" aria-label="Me"></button>
   <div class="sp ttl"><small id="hdrSub"></small><h1 id="hdrTitle">Brand Hub</h1></div>
-  <button class="icon-btn" id="aiBtn" aria-label="AI"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9.4l-4.7 1.8L12 16l-1.8-4.8L5.5 9.4l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></button>
   <button class="icon-btn" id="appsBtn" aria-label="Apps"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="2"/><rect x="14" y="4" width="6" height="6" rx="2"/><rect x="4" y="14" width="6" height="6" rx="2"/><rect x="14" y="14" width="6" height="6" rx="2"/></svg></button>
   <button class="icon-btn" id="bellBtn" aria-label="Updates"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="badge" id="bellBadge"></span></button>
 </header>
@@ -35,78 +34,12 @@
       <button class="tile" data-goto="projects"><span class="lbl" data-t="kpi_projects"></span><b class="num" id="hProjects">–</b></button>
       <button class="tile" data-goto="content"><span class="lbl" data-t="total_posts"></span><b class="num" id="hPosts">–</b><span class="sub" id="hNextPost"></span></button>
     </div>
+    <div id="homeChannels"></div>
     <div class="card"><div class="row head"><h3 class="sp" data-t="ch_activity"></h3><span class="muted" data-t="last14"></span></div><div class="chartbox"><canvas id="chActivity"></canvas></div></div>
     <div class="card"><div class="row head"><h3 class="sp" data-t="updates"></h3><button class="link" id="seeAll" data-t="see_all"></button></div><div class="list" id="feedMini"><div class="skel"></div><div class="skel"></div></div></div>
 
-    <div class="sec"><span>📋</span><b class="sp" data-t="cat_work"></b><button class="link" data-goto="work" data-t="open"></button></div>
-    <div class="bento">
-      <button class="tile" data-goto="work"><span class="lbl" data-t="tasks_today"></span><b class="num" id="hTasksToday">–</b></button>
-      <button class="tile" data-goto="work"><span class="lbl" data-t="this_month"></span><b class="num" id="hTasksMonth">–</b><span class="sub" id="hTasksSub"></span></button>
-    </div>
-
-    <div id="homeMoney" hidden>
-      <div class="sec"><span>💰</span><b class="sp" data-t="cat_money"></b><button class="link" data-goto="money" data-t="open"></button></div>
-      <div class="bento">
-        <button class="tile hero span2" data-goto="money">
-          <span class="lbl" data-t="left_this_month"></span><b class="num" id="hMoneyLeft">–</b>
-          <div class="bar thin"><i id="hBudgetBar"></i></div><span class="sub" id="hBudgetTxt"></span>
-        </button>
-        <button class="tile" data-goto="money"><span class="lbl" data-t="spent_today"></span><b class="num" id="hSpentToday">–</b></button>
-      </div>
-      <div class="card"><div class="row head"><h3 class="sp" data-t="spending_7"></h3></div><div class="chartbox sm"><canvas id="chSpend7"></canvas></div></div>
-    </div>
-    <button class="btn sec" id="addFeatures" data-goto="me" data-open="sec-extras">＋ <span data-t="more_features"></span></button>
-  </section>
-
-  <!-- ============ MONEY ============ -->
-  <section class="view" id="v-money">
-    <div class="monthbar"><button class="icon-btn" id="mPrev" aria-label="Previous month">‹</button><b id="mLabel"></b><button class="icon-btn" id="mNext" aria-label="Next month">›</button></div>
-    <div class="card glow">
-      <span class="lbl" data-t="balance"></span>
-      <b class="num xl" id="mBalance">–</b>
-      <div class="row gap"><span class="pill ok" id="mIn"></span><span class="pill bad" id="mOut"></span></div>
-      <div class="bar"><i id="mBudgetBar"></i></div>
-      <span class="sub" id="mBudgetTxt"></span>
-    </div>
-    <div class="grid2 actions">
-      <button class="btn sec big" data-add="expense"><span class="ico out">−</span><span data-t="add_expense"></span></button>
-      <button class="btn sec big" data-add="income"><span class="ico in">+</span><span data-t="add_income"></span></button>
-    </div>
-    <div class="seg" id="mSeg"><button data-m="overview" class="on" data-t="overview"></button><button data-m="history" data-t="history"></button><button data-m="planner" data-t="planner"></button></div>
-    <div id="m-overview">
-      <div class="card" id="mInsight"></div>
-      <div class="card"><h3 data-t="where_money_went"></h3><div class="donutwrap"><div class="chartbox donut"><canvas id="chCats"></canvas><div class="donut-c"><b id="mDonutC"></b><span class="muted" data-t="spent"></span></div></div></div><div id="mCatList" class="brk"></div></div>
-      <div class="card"><h3 data-t="daily_spending"></h3><div class="chartbox sm"><canvas id="chDaily"></canvas></div></div>
-      <div class="card"><h3 data-t="six_months"></h3><div class="chartbox sm"><canvas id="chSix"></canvas></div></div>
-    </div>
-    <div id="m-history" hidden>
-      <input type="search" id="mSearch" class="search">
-      <div id="mTxList"></div>
-    </div>
-    <div id="m-planner" hidden>
-      <div class="card"><div class="row head"><h3 class="sp" data-t="monthly_budget"></h3><button class="link" id="mBudgetEdit" data-t="edit"></button></div><div id="mBudgetCard"></div></div>
-      <div class="card"><div class="row head"><h3 class="sp" data-t="bills"></h3><button class="link" id="mBillAdd" data-t="add"></button></div><div id="mBills" class="list"></div></div>
-      <div class="card"><div class="row head"><h3 class="sp" data-t="goals"></h3><button class="link" id="mGoalAdd" data-t="add"></button></div><div id="mGoals"></div></div>
-    </div>
-    <p class="muted center" id="mSync"></p>
-  </section>
-
-  <!-- ============ WORK (task sheet) ============ -->
-  <section class="view" id="v-work">
-    <div class="card empty-state" id="taskSetup" hidden><div class="es-ico">📋</div><h3 data-t="sheet_connect"></h3><p class="muted" data-t="sheet_connect_hint"></p><button class="btn pri" data-goto="me" data-open="sec-connect" data-t="connect_now"></button></div>
-    <div id="taskMain" hidden>
-      <div class="row head"><h2 class="sp clip" id="taskTitle"></h2><select id="taskTab" class="mini"></select></div>
-      <div class="bento four">
-        <div class="tile hero"><span class="lbl" data-t="this_month"></span><b class="num" id="tMonth">–</b></div>
-        <div class="tile"><span class="lbl" data-t="this_week"></span><b class="num" id="tWeek">–</b></div>
-        <div class="tile"><span class="lbl" data-t="today"></span><b class="num" id="tToday">–</b></div>
-        <div class="tile"><span class="lbl" data-t="all_time"></span><b class="num" id="tTotal">–</b></div>
-      </div>
-      <button class="btn pri" id="taskAdd" data-t="add_task"></button>
-      <div class="card"><h3 data-t="per_month"></h3><div class="chartbox"><canvas id="chMonths"></canvas></div></div>
-      <div id="taskBreakdowns"></div>
-      <div class="card"><h3 data-t="recent_entries"></h3><div class="list" id="taskRecent"></div></div>
-    </div>
+    <div class="sec"><span>🧩</span><b class="sp" data-t="other_apps"></b></div>
+    <div id="otherApps"></div>
   </section>
 
   <!-- ============ PROJECTS + CONTENT ============ -->
@@ -123,10 +56,11 @@
         <div class="row"><span id="autoPill" class="pill"><span class="dot"></span>…</span><div class="sp"></div><span class="muted" id="nextPost"></span></div>
         <div class="grid2" style="margin-top:14px"><div><b class="num" id="statPosts">–</b><div class="muted" data-t="total_posts"></div></div><div><b class="num" id="statLast">–</b><div class="muted" data-t="last_post"></div></div></div>
       </div>
+      <div class="card" id="channelsCard"></div>
       <div id="alertsBox"></div>
       <div class="grid2 actions"><button class="btn sec" id="btnPreview" data-t="btn_preview"></button><button class="btn pri" id="btnPostNow" data-t="btn_postnow"></button></div>
       <p class="muted" id="runStatus"></p>
-      <div class="seg small" id="apSeg"><button data-ap="dash" class="on" data-t="latest_preview"></button><button data-ap="new" data-t="ap_new"></button><button data-ap="posts" data-t="ap_posts"></button></div>
+      <div class="seg small" id="apSeg"><button data-ap="dash" class="on" data-t="latest_preview"></button><button data-ap="new" data-t="ap_new"></button><button data-ap="posts" data-t="ap_posts"></button><button data-ap="inbox" data-t="inbox"></button></div>
       <div id="ap-dash">
         <div class="card" id="previewBox"><div class="skel tall"></div></div>
         <div class="card"><h3 data-t="recent_runs"></h3><div class="list" id="runsBox"></div></div>
@@ -139,11 +73,13 @@
           <div class="muted right" id="qCount"></div>
           <label class="btn sec" for="qImage" id="qImageLbl" data-t="pick_image"></label><input type="file" id="qImage" accept="image/png,image/jpeg" hidden>
           <img id="qPreview" class="cardimg" alt="" hidden>
+          <label class="f" data-t="post_to"></label><div class="chiprow" id="qChannels"></div>
           <div class="grid2" style="margin-top:14px"><button class="btn sec" id="qSave" data-t="add_queue"></button><button class="btn pri" id="qPost" data-t="btn_postnow"></button></div>
         </div>
         <div class="card"><h3 data-t="waiting_queue"></h3><div class="list" id="queueBox"></div></div>
       </div>
       <div id="ap-posts" hidden><div class="card list" id="postsBox"></div></div>
+      <div id="ap-inbox" hidden><div id="inboxBox"></div></div>
     </div>
   </section>
   <section class="view" id="v-project">
@@ -180,7 +116,6 @@
       <p class="muted" style="margin-top:0" data-t="g_hint"></p>
       <p id="gStatus" style="margin:0 0 10px"></p>
       <button class="btn pri" id="gSignIn"></button>
-      <div class="row" style="margin-top:14px"><div class="sp"><b data-t="g_sync_money"></b><div class="muted" data-t="g_sync_money_hint"></div></div><label class="toggle"><input type="checkbox" id="gSyncMoney"><span></span></label></div>
       <button class="btn sec" id="gSignOut" data-t="g_signout"></button>
       <details style="margin-top:14px" id="gClientBox"><summary class="muted" data-t="g_client_title"></summary>
         <p class="muted" data-t="g_client_hint"></p>
@@ -213,12 +148,16 @@
     <div class="sec"><span>🚀</span><b class="sp" data-t="cat_brand"></b></div>
     <details class="group" id="sec-ai"><summary><span class="gi">✨</span><span class="sp" data-t="ai_assistant"></span><span class="state" id="stAi"></span></summary><div class="gbody">
       <p class="muted" data-t="ai_setup_hint"></p>
+      <button class="btn sec small" id="aiConnectBtn"><span data-t="connect_gemini_adv"></span></button>
       <label class="f" for="aiProv" data-t="ai_provider"></label><select id="aiProv"></select>
-      <a class="link" id="aiKeyLink" target="_blank" rel="noopener"></a>
+      <div id="aiKeyRow"><a class="link" id="aiKeyLink" target="_blank" rel="noopener"></a>
       <label class="f" for="aiKey">API key</label><input type="password" id="aiKey" autocapitalize="off">
-      <label class="f" for="aiModel" data-t="ai_model"></label><input type="text" id="aiModel" autocapitalize="off">
+      <label class="f" for="aiModel" data-t="ai_model"></label><input type="text" id="aiModel" autocapitalize="off"></div>
       <button class="btn pri" id="aiSave" data-t="save_test"></button><p class="muted" id="aiMsg"></p>
       <p class="muted" data-t="ai_login_note"></p>
+      <div id="aiShared" hidden><h4 data-t="ai_shared_title"></h4><p class="muted" data-t="ai_shared_hint"></p>
+        <label class="f" for="aiProxy">AI proxy URL (Apps Script)</label><input type="url" id="aiProxy" placeholder="https://script.google.com/macros/s/…/exec">
+        <button class="btn sec" id="aiProxySave" data-t="save_test"></button><p class="muted" id="aiProxyMsg"></p></div>
     </div></details>
 
     <details class="group" id="sec-connect"><summary><span class="gi">🔗</span><span class="sp" data-t="connections"></span><span class="state" id="stConn"></span></summary><div class="gbody">
@@ -226,11 +165,15 @@
       <label class="f" for="sToken">GitHub token</label><input type="password" id="sToken" placeholder="github_pat_…" autocapitalize="off">
       <label class="f" for="sRepo" data-t="autopost_repo"></label><input type="text" id="sRepo" placeholder="owner/repo" autocapitalize="off">
       <button class="btn pri" id="sSave" data-t="save_test"></button><p class="muted" id="sResult"></p>
-      <h4 data-t="task_sheet"></h4>
-      <p class="muted" data-t="sheet_setup_hint"></p>
-      <label class="f" for="shUrl" data-t="script_url"></label><input type="url" id="shUrl" placeholder="https://script.google.com/macros/s/…/exec">
-      <label class="f" for="shKey" data-t="script_key"></label><input type="password" id="shKey">
-      <button class="btn pri" id="shSave" data-t="save_test"></button><p class="muted" id="shMsg"></p>
+      <h4>Facebook &amp; Instagram</h4>
+      <p class="muted" data-t="meta_hint"></p>
+      <label class="f" for="metaUrl" data-t="meta_url"></label><input type="url" id="metaUrl" placeholder="https://script.google.com/macros/s/…/exec" autocapitalize="off">
+      <label class="f" for="metaKey" data-t="script_key"></label><input type="password" id="metaKey">
+      <div id="metaAppBox"><label class="f" for="metaAppId">Meta App ID</label><input type="text" id="metaAppId" inputmode="numeric" autocapitalize="off"></div>
+      <button class="btn sec" id="metaSave" data-t="save_test"></button>
+      <button class="btn pri" id="metaConnect"><b style="font:700 16px Poppins,sans-serif">f</b>&nbsp; <span data-t="meta_connect"></span></button>
+      <details style="margin-top:8px"><summary class="muted" data-t="meta_paste_title"></summary><p class="muted" data-t="meta_paste_hint"></p><input type="password" id="metaToken" placeholder="EAA…" autocapitalize="off"><button class="btn sec" id="metaTokenUse" data-t="meta_use_token"></button></details>
+      <div id="metaPages"></div>
       <h4 data-t="notifications"></h4>
       <p class="muted" data-t="tg_hint"></p>
       <label class="f" for="tgToken">Telegram bot token</label><input type="password" id="tgToken" placeholder="123456:ABC…">
@@ -247,21 +190,6 @@
       <textarea id="cfgText" class="code" spellcheck="false"></textarea>
       <p class="muted" id="cfgMsg"></p>
       <button class="btn pri" id="cfgSave" data-t="save_config"></button>
-    </div></details>
-
-    <div class="sec"><span>🧩</span><b class="sp" data-t="extras"></b></div>
-    <details class="group" id="sec-extras" open><summary><span class="gi">🧩</span><span class="sp" data-t="extra_features"></span></summary><div class="gbody">
-      <p class="muted" style="margin-top:0" data-t="extras_hint"></p>
-      <div class="row"><span class="emoji">💰</span><div class="sp"><b data-t="money_manager"></b><div class="muted" data-t="money_manager_hint"></div></div><label class="toggle"><input type="checkbox" id="featMoney"><span></span></label></div>
-    </div></details>
-    <details class="group" id="sec-money"><summary><span class="gi">💰</span><span class="sp" data-t="money_settings"></span><span class="state" id="stMoney"></span></summary><div class="gbody">
-      <label class="f" for="mCur" data-t="currency"></label><input type="text" id="mCur" maxlength="4">
-      <label class="f" for="mRepo" data-t="backup_repo"></label><input type="text" id="mRepo" placeholder="username/my-money" autocapitalize="off">
-      <p class="muted" data-t="backup_hint"></p>
-      <div class="grid2"><button class="btn sec" id="mRepoCreate" data-t="create_private"></button><button class="btn pri" id="mRepoSave" data-t="save_test"></button></div>
-      <p class="muted" id="mRepoMsg"></p>
-      <div class="grid2"><button class="btn sec" id="mExport" data-t="export_csv"></button><button class="btn sec" id="mBackupJson" data-t="export_json"></button></div>
-      <label class="btn sec" for="mImport" style="margin-top:10px" data-t="import_json"></label><input type="file" id="mImport" accept="application/json" hidden>
     </div></details>
 
     <div class="sec"><span>⚙️</span><b class="sp" data-t="app_cat"></b></div>
@@ -282,7 +210,7 @@
   <button data-go="projects"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-t="nav_projects"></span></button>
   <button class="fab" id="fab" aria-label="Add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button data-go="content"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-6z"/></svg><span data-t="nav_content"></span><span class="badge" id="navBadge"></span></button>
-  <button data-go="work"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8l2 2 4-4M8 15h8"/></svg><span data-t="nav_work"></span></button>
+  <button data-go="ai"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9.4l-4.7 1.8L12 16l-1.8-4.8L5.5 9.4l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg><span data-t="nav_ai"></span></button>
 </nav>
 
 <div id="sheet" class="sheet-wrap" aria-hidden="true"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div class="row head"><h3 class="sp" id="sheetTitle"></h3><button class="icon-btn" id="sheetClose" aria-label="Close">✕</button></div><div id="sheetBody"></div></div></div>
@@ -295,10 +223,9 @@
 <script src="i18n.js"></script>
 <script src="js/core.js"></script>
 <script src="js/home.js"></script>
-<script src="js/money.js"></script>
-<script src="js/work.js"></script>
 <script src="js/brand.js"></script>
 <script src="js/ai.js"></script>
+<script src="js/meta.js"></script>
 <script src="js/sync.js"></script>
 <script src="js/me.js"></script>
 <script src="js/demo.js"></script>
