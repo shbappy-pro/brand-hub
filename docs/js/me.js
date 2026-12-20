@@ -13,12 +13,11 @@ function loadSettings() {
   const pick = (c) => { draftAccent = c; document.documentElement.style.setProperty("--acc", c); document.documentElement.style.setProperty("--acc-ink", inkFor(c)); renderSwatches($("#swatches"), c, pick); drawIcon(); };
   renderSwatches($("#swatches"), p.accent, pick);
   $("#sToken").value = DEMO ? "" : S.token; $("#sRepo").value = S.repo;
-  $("#shUrl").value = DEMO ? "" : S.sheet.url; $("#shKey").value = DEMO ? "" : S.sheet.key;
   $("#tgToken").value = LS.get("tgToken");
-  drawIcon(); renderLinks(); loadMoneySettings(); loadAISettings(); gUI(); gPreload();
-  $("#featMoney").checked = FEAT.money; $("#sec-money").hidden = !FEAT.money;
-  const st = $("#stConn"), n = [S.token, S.sheet.url, LS.get("tgToken")].filter(Boolean).length;
-  st.textContent = `${n}/3`; st.className = "state" + (n ? " ok" : "");
+  loadMetaSettings();
+  drawIcon(); renderLinks(); loadAISettings(); gUI(); gPreload();
+  const st = $("#stConn"), n = [S.token, LS.get("tgToken")].filter(Boolean).length;
+  st.textContent = `${n}/2`; st.className = "state" + (n ? " ok" : "");
   $("#sec-auto").hidden = !S.repo;
   if (S.token && S.repo) loadAutomation();
 }
@@ -87,16 +86,6 @@ $("#sSave").onclick = async () => {
   const btn = $("#sSave"); busy(btn, true, t("checking"));
   try { const me = await gh("GET", "/user"); setOwner(me.login); await getRepos(true); $("#sRepo").value = S.repo || ""; $("#sResult").textContent = `✅ ${t("connected_as", { u: me.login })}${S.repo ? ` · ${t("nav_autopost")}: ${S.repo}` : ""}`; }
   catch (e) { $("#sResult").textContent = "❌ " + explain(e); }
-  busy(btn, false);
-};
-/* Sheet connection */
-$("#shSave").onclick = async () => {
-  if (DEMO) return toast(t("demo_only"));
-  S.sheet.url = $("#shUrl").value.trim(); S.sheet.key = $("#shKey").value.trim(); LS.set("sheetUrl", S.sheet.url); LS.set("sheetKey", S.sheet.key);
-  S.sheetTabs = null; S.sheetCache = null;
-  const btn = $("#shSave"); busy(btn, true, t("checking"));
-  try { const tabs = await sheetTabs(); $("#shMsg").textContent = `✅ ${S.sheetTitle} · ${t("n_tabs", { n: tabs.length })}`; }
-  catch (e) { $("#shMsg").textContent = "❌ " + e.message; }
   busy(btn, false);
 };
 /* Telegram helper */
@@ -180,7 +169,7 @@ function wizard(step = 0) {
   const steps = `<div class="steps">${[0, 1, 2].map((i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div>`;
   if (step === 0) {
     box.innerHTML = `${steps}<div class="logo-mark">BH</div><h1>${t("wiz_hi")}</h1><p class="muted" style="font-size:15px">${t("wiz_intro")}</p>
-      <div class="features"><div><span>🚀</span>${t("feat_brand")}</div><div><span>🔔</span>${t("feat_notify")}</div><div><span>📋</span>${t("feat_work")}</div><div><span>✨</span>${t("feat_ai")}</div><div style="opacity:.7"><span>🧩</span>${t("feat_extras")}</div></div>
+      <div class="features"><div><span>🚀</span>${t("feat_brand")}</div><div><span>🔔</span>${t("feat_notify")}</div><div><span>✨</span>${t("feat_ai")}</div></div>
       <div class="seg" style="margin-top:20px"><button data-l="en" class="${S.lang === "en" ? "on" : ""}">English</button><button data-l="bn" class="${S.lang === "bn" ? "on" : ""}">বাংলা</button></div>
       ${gClientId() ? `<button class="btn pri" id="wGoogle"><b style="font:700 16px Poppins,sans-serif">G</b>&nbsp; ${t("wiz_google")}</button><p class="muted center" style="margin:6px 0 4px">${t("wiz_google_hint")}</p><button class="btn sec" id="wNext">${t("wiz_no_account")}</button>` : `<button class="btn pri" id="wNext">${t("get_started")}</button>`}<button class="btn sec" id="wDemo" style="margin-top:10px">${t("try_demo")}</button>`;
     if ($("#wGoogle")) $("#wGoogle").onclick = () => gSignIn($("#wGoogle"), { after: () => wizard(1) });
@@ -220,11 +209,3 @@ function wizard(step = 0) {
 }
 
 
-/* extras: optional features, off by default */
-$("#featMoney").onchange = async (e) => {
-  const on = e.target.checked;
-  if (!on && MONEY.data.tx.length && !(await ask(t("money_off_q"), t("money_off_body")))) { e.target.checked = true; return; }
-  FEAT.money = on; LS.set("featMoney", on ? "1" : "0");
-  $("#sec-money").hidden = !on; toast(on ? t("money_on_toast") : t("money_off_toast"), 4000);
-  if (on) { $("#sec-money").open = true; }
-};

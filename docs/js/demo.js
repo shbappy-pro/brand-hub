@@ -46,32 +46,3 @@ function demoGh(method, path) {
   if (rest.startsWith("/contents/")) return R([{ name: "src", path: "src", type: "dir" }, { name: "README.md", path: "README.md", type: "file", size: 1800 }, { name: "package.json", path: "package.json", type: "file", size: 900 }]);
   return Promise.reject(new ApiError(404, "demo"));
 }
-function demoSheet(p) {
-  const cats = ["Social Media Design - Statics", "Campaign Creatives", "Video Editing", "UI / UX Design", "Web Graphics", "Revision / Feedback", "Meeting"];
-  const who = ["Team lead", "Manager", "Myself"], proj = ["Facebook Creatives", "Website and Mobile View", "Internal / Admin"];
-  const header = ["Date", "Task", "Category", "Project", "Assigned by", "Status", "Month"];
-  if (p.action === "tabs") return Promise.resolve({ ok: true, title: "Work log (demo)", tabs: [{ name: "Dashboard", rows: 7, header: ["", "Month", "Tasks"] }, { name: "Task Log", rows: 160, header }] });
-  if (p.action === "append") return Promise.resolve({ ok: true, row: 200 });
-  const rows = []; const now = new Date();
-  for (let i = 0; i < 160; i++) { const d = new Date(now); d.setDate(d.getDate() - Math.floor(i * 1.1)); rows.push([d.toISOString().slice(0, 10), ["Eid offer banner", "Product reel edit", "Landing page hero", "Story set", "Logo revision"][i % 5], cats[(i * 3) % 7], proj[i % 3], who[i % 3], i % 6 ? "Done" : "In progress", ""]); }
-  return Promise.resolve({ ok: true, tab: p.tab, header, rows: rows.reverse(), formulaCols: ["Month"], options: {} });
-}
-
-function demoMoney() {
-  const d = EMPTY_MONEY(), now = new Date();
-  const notes = { food: ["Lunch", "Groceries", "Tea & snacks"], transport: ["Uber", "Bus", "CNG"], shopping: ["T-shirt", "Headphones"], fun: ["Movie"], health: ["Pharmacy"], mobile: ["Internet pack"], family: ["Sent home"] };
-  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  for (let back = 0; back < 170; back++) {
-    const day = new Date(now); day.setDate(now.getDate() - back); const date = todayISO(day);
-    const n = 1 + Math.floor(rnd() * 3);
-    for (let k = 0; k < n; k++) { const cats = Object.keys(notes), c = cats[Math.floor(rnd() * cats.length)];
-      d.tx.push({ id: uid() + back + k, type: "expense", amount: Math.round((c === "family" ? 3000 : c === "shopping" ? 1500 : 80 + rnd() * 400) / 10) * 10, cat: c, note: notes[c][Math.floor(rnd() * notes[c].length)], date, at: "12:00:00", u: 1 }); }
-    if (day.getDate() === 1) { d.tx.push({ id: uid() + "s" + back, type: "income", amount: 55000, cat: "salary", note: "Salary", date, at: "10:00:00", u: 1 }); d.tx.push({ id: uid() + "r" + back, type: "expense", amount: 12000, cat: "rent", note: "House rent", date, at: "11:00:00", u: 1 }); }
-    if (day.getDate() === 15) d.tx.push({ id: uid() + "f" + back, type: "income", amount: 8000 + Math.round(rnd() * 6000), cat: "freelance", note: "Client project", date, at: "18:00:00", u: 1 });
-  }
-  d.budget = { total: 50000, cats: { food: 9000, transport: 3000, shopping: 8000, fun: 3000 } };
-  const dd = now.getDate();
-  d.bills = [{ id: "b1", name: "Electricity", amount: 1400, day: Math.min(28, dd + 2), cat: "utilities", paid: {}, u: 1 }, { id: "b2", name: "Internet (WiFi)", amount: 1000, day: 5, cat: "mobile", paid: { [monthKey(now)]: "x" }, u: 1 }, { id: "b3", name: "House rent", amount: 12000, day: 1, cat: "rent", paid: { [monthKey(now)]: "x" }, u: 1 }];
-  d.goals = [{ id: "g1", name: "New laptop", target: 120000, saved: 46000, emoji: "💻", u: 1 }, { id: "g2", name: "Emergency fund", target: 100000, saved: 72000, emoji: "🛟", u: 1 }];
-  return d;
-}

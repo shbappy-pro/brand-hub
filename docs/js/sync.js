@@ -3,8 +3,8 @@
    app-data area that only this app can see (scope drive.appdata: it cannot read your other files).
    New phone, cleared data, or logged out: sign in again and everything comes back.
    Google handles the email + password on its own page; this app never sees your password. */
-const SYNC_KEYS = ["token", "repo", "lang", "profile", "avatarData", "sheetUrl", "sheetKey", "sheetTab", "taskCharts",
-  "tgToken", "aiProv", "aiKey", "aiModel", "aiCtx", "featMoney", "moneyRepo", "onboarded", "isOwner", "syncMoney"];
+const SYNC_KEYS = ["token", "repo", "lang", "profile", "avatarData", 
+  "tgToken", "metaUrl", "metaKey", "aiProv", "aiKey", "aiModel", "aiCtx", "onboarded", "isOwner"];
 const G_SCOPE = "https://www.googleapis.com/auth/drive.appdata openid email profile";
 const VAULT_NAME = "brandhub-vault.json";
 const GS = { token: "", exp: 0, pushT: null, quiet: false, loading: null };
@@ -12,7 +12,7 @@ const GS = { token: "", exp: 0, pushT: null, quiet: false, loading: null };
 const gClientId = () => LS.get("gClientId") || S.appCfg?.googleClientId || S.profile.googleClientId || "";
 const gSignedIn = () => !!LS.get("gEmail");
 const gTokenOk = () => GS.token && Date.now() < GS.exp - 60000;
-const syncMoneyOn = () => LS.get("syncMoney", "1") === "1";
+const syncMoneyOn = () => false;   // money lives in the separate Taka app now
 
 function gLoad() {
   if (window.google?.accounts?.oauth2) return Promise.resolve();
@@ -77,9 +77,7 @@ function vaultApply(v) {
   try {
     Object.entries(v.data || {}).forEach(([k, val]) => {
       if (k === "money") {
-        let local = {}; try { local = JSON.parse(localStorage.getItem("money") || "{}"); } catch (e) { /* none */ }
-        let remote = {}; try { remote = JSON.parse(val); } catch (e) { return; }
-        localStorage.setItem("money", JSON.stringify(mergeMoney({ ...EMPTY_MONEY(), ...local }, { ...EMPTY_MONEY(), ...remote })));
+        if (!localStorage.getItem("money")) localStorage.setItem("money", val);   // the Taka app picks this up once
       } else if (SYNC_KEYS.includes(k)) localStorage.setItem(k, val);
     });
     localStorage.setItem("vaultUpdated", String(v.updated || Date.now()));
@@ -143,7 +141,6 @@ function gUI() {
   const email = LS.get("gEmail");
   $("#gClient").value = gClientId();
   $("#gClientBox").hidden = !!(S.appCfg?.googleClientId) && !isOwner();
-  $("#gSyncMoney").checked = syncMoneyOn();
   $("#gSignIn").textContent = email ? t("g_sync_now") : t("g_signin");
   $("#gSignOut").hidden = !email;
   $("#meEmail").textContent = email ? "☁️ " + email : "";
@@ -153,14 +150,10 @@ function gUI() {
 }
 $("#gSignIn").onclick = () => (gSignedIn() ? gSyncNow($("#gSignIn")) : gSignIn($("#gSignIn")));
 $("#gSignOut").onclick = gSignOut;
-$("#gSyncMoney").onchange = (e) => { LS.set("syncMoney", e.target.checked ? "1" : "0"); window.onLSChange("token"); };
 $("#gClientSave").onclick = () => {
   const id = $("#gClient").value.trim();
   if (id && !/\.apps\.googleusercontent\.com$/.test(id)) return toast(t("g_client_bad"), 5000);
   LS.set("gClientId", id); S.appCfg = { ...(S.appCfg || {}), googleClientId: id };
-  if (S.token && !DEMO && isOwner()) {   // share it with everyone who opens this app
-    const repo = appRepo();
-    getFile(`${APP_DIR}/app.json`, repo).then((f) => putFile(`${APP_DIR}/app.json`, b64enc(JSON.stringify({ googleClientId: id }, null, 2)), "app: Google Client ID", f?.sha, repo)).catch(() => {});
-  }
+  saveAppConfig({ googleClientId: id }).catch(() => {});   // shared with everyone who opens this app
   gPreload(); toast(t("saved") + " ✅"); gUI();
 };

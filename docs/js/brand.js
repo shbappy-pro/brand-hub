@@ -141,7 +141,10 @@ let apTab = "dash";
 $$("#apSeg button").forEach((b) => b.onclick = () => { apTab = b.dataset.ap; loadAutopost(); });
 function loadAutopost() {
   $$("#apSeg button").forEach((b) => b.classList.toggle("on", b.dataset.ap === apTab));
-  ["dash", "new", "posts"].forEach((k) => { $("#ap-" + k).hidden = k !== apTab; });
+  ["dash", "new", "posts", "inbox"].forEach((k) => { $("#ap-" + k).hidden = k !== apTab; });
+  renderChannels();
+  if (apTab === "inbox") return loadInbox();
+  if (apTab === "new") renderPostTargets();
   if (!S.token) return;
   if (!S.repo) { $("#previewBox").innerHTML = `<div class="empty">${t("no_autopost")}</div>`; return; }
   ({ dash: loadApDash, new: loadQueue, posts: loadPosts })[apTab]();
@@ -264,9 +267,25 @@ async function saveQueue(btn) {
 }
 $("#qSave").onclick = async () => { if (await saveQueue($("#qSave"))) { toast(t("queued")); loadQueue(); } };
 $("#qPost").onclick = async () => {
-  if ($("#qText").value.trim().length < 20) return toast(t("text_too_short"));
-  if (!(await ask(t("post_now_q"), t("own_post_body"), t("post")))) return;
-  if (await saveQueue($("#qPost"))) { apTab = "dash"; loadAutopost(); runWorkflow(false, true, $("#btnPostNow"), true); }
+  const text = $("#qText").value.trim();
+  if (text.length < 20) return toast(t("text_too_short"));
+  const sel = selectedTargets();
+  if (!sel.linkedin && !sel.meta.length) return toast(t("pick_channel"));
+  if (sel.meta.some((x) => x.ig) && !qImg) return toast(t("ig_needs_image"), 4500);
+  if (!(await ask(t("post_now_q"), t("post_to_list", { l: sel.names.join(", ") }), t("post")))) return;
+  const btn = $("#qPost");
+  if (sel.meta.length) {
+    busy(btn, true, t("posting"));
+    try {
+      const imageUrl = qImg ? await uploadPublicImage(qImg) : "";
+      const r = await metaCall("post", { text, imageUrl, targets: sel.meta });
+      const bad = (r.results || []).filter((x) => !x.ok);
+      toast(bad.length ? "⚠️ " + bad.map((x) => `${x.where}: ${x.error}`).join(" · ") : "✅ " + t("posted_to", { l: sel.meta.map((x) => x.label).join(", ") }), 7000);
+    } catch (e) { toast("❌ " + e.message, 7000); }
+    busy(btn, false);
+  }
+  if (sel.linkedin) { if (await saveQueue(btn)) { apTab = "dash"; loadAutopost(); runWorkflow(false, true, $("#btnPostNow"), true); } }
+  else { $("#qText").value = ""; $("#qImage").value = ""; $("#qPreview").hidden = true; qImg = null; $("#qImageLbl").textContent = t("pick_image"); }
 };
 async function loadQueue() {
   const box = $("#queueBox");

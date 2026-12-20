@@ -4,6 +4,7 @@
    2) "Continue in ChatGPT / Claude / Gemini": opens the official app with your question filled in,
       where you are already logged in with your own email (free or paid plan). */
 const AI_PROVIDERS = {
+  builtin: { name: "Free AI (no login, no key)", model: "", link: "" },
   gemini: { name: "Google Gemini (free key)", model: "", link: "https://aistudio.google.com/apikey" },
   groq: { name: "Groq (free key)", model: "llama-3.3-70b-versatile", link: "https://console.groq.com/keys", url: "https://api.groq.com/openai/v1/chat/completions" },
   openrouter: { name: "OpenRouter (free models)", model: "meta-llama/llama-3.3-70b-instruct:free", link: "https://openrouter.ai/keys", url: "https://openrouter.ai/api/v1/chat/completions" },
@@ -11,8 +12,8 @@ const AI_PROVIDERS = {
   anthropic: { name: "Anthropic / Claude API (paid key)", model: "claude-haiku-5-5", link: "https://console.anthropic.com/settings/keys" },
 };
 const AI = {
-  prov: LS.get("aiProv", "gemini"), key: LS.get("aiKey"), model: LS.get("aiModel"),
-  ctx: JSON.parse(LS.get("aiCtx", '{"money":false,"work":false,"projects":false}')),
+  prov: LS.get("aiProv", LS.get("aiKey") ? "gemini" : "builtin"), key: LS.get("aiKey"), model: LS.get("aiModel"),
+  ctx: JSON.parse(LS.get("aiCtx", '{"projects":false}')),
   msgs: JSON.parse(LS.get("aiMsgs", "[]")), busy: false,
 };
 if (DEMO && !AI.key) AI.key = "demo";
@@ -23,13 +24,37 @@ function loadAI() {
   $$("#aiOpen [data-open]").forEach((b) => b.onclick = () => openIn(b.dataset.open));
 }
 function renderCtx() {
-  const items = [["projects", "📦 " + t("ctx_projects")], ["work", "📋 " + t("ctx_work")], ...(FEAT.money ? [["money", "💰 " + t("ctx_money")]] : [])];
+  const items = [["projects", "📦 " + t("ctx_projects")]];
   $("#aiCtx").innerHTML = `<span class="muted" style="width:100%">${t("ai_can_see")}</span>` + items.map(([k, l]) => `<button data-ctx="${k}" class="${AI.ctx[k] ? "on" : ""}" aria-pressed="${AI.ctx[k]}">${l}</button>`).join("");
   $$("#aiCtx [data-ctx]").forEach((b) => b.onclick = () => { AI.ctx[b.dataset.ctx] = !AI.ctx[b.dataset.ctx]; LS.set("aiCtx", JSON.stringify(AI.ctx)); renderCtx(); });
 }
 function renderAISetup() {
-  $("#aiSetup").innerHTML = AI.key ? "" : `<div class="card glow"><h3>✨ ${t("ai_setup_title")}</h3><p class="muted" style="margin-top:0">${t("ai_setup_short")}</p>
-    <button class="btn pri" data-goto="me" data-open="sec-ai">${t("ai_setup_btn")}</button></div>`;
+  if (AI.prov === "builtin") {
+    $("#aiSetup").innerHTML = `<div class="row" style="margin-bottom:8px;flex-wrap:wrap"><span class="pill acc">✨ ${t("ai_builtin_on")}</span><span class="muted" style="font-size:12px">${t("ai_free_note")}</span></div>`;
+    return;
+  }
+  $("#aiSetup").innerHTML = aiReady() ? "" : `<div class="card glow"><h3>✨ ${t("ai_setup_title")}</h3><p class="muted" style="margin-top:0">${t("ai_setup_short")}</p>
+    <button class="btn pri" id="aiConnect">${t("connect_gemini")}</button></div>`;
+  if ($("#aiConnect")) $("#aiConnect").onclick = connectGemini;
+}
+/* "Connect my Gemini": AI Studio opens where the user is already signed in with Google → Create key → Copy → Paste here */
+function connectGemini() {
+  openSheet(t("connect_gemini"), `<ol class="guide"><li>${t("cg_1")}</li><li>${t("cg_2")}</li><li>${t("cg_3")}</li></ol>
+    <a class="btn sec" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">${t("cg_open")} ↗</a>
+    <button class="btn pri" id="cgPaste" style="margin-top:10px">📋 ${t("cg_paste")}</button>
+    <input type="password" id="cgKey" placeholder="AIza…" style="margin-top:10px" autocapitalize="off">
+    <p class="muted" id="cgMsg">${t("cg_note")}</p>`, () => {
+    const use = async (k) => {
+      k = (k || "").trim();
+      if (!/^AIza[0-9A-Za-z_\-]{30,}$/.test(k)) { $("#cgMsg").textContent = t("cg_bad"); $("#cgKey").focus(); return; }
+      AI.prov = "gemini"; AI.key = k; AI.model = ""; LS.set("aiProv", "gemini"); LS.set("aiKey", k); LS.set("aiModel", "");
+      $("#cgMsg").textContent = t("checking");
+      try { await callAI("Reply with exactly: OK", [{ role: "user", text: "ping" }]); closeSheet(); toast(t("cg_done"), 4000); loadAI(); }
+      catch (e) { $("#cgMsg").textContent = "❌ " + (e.message || e); }
+    };
+    $("#cgPaste").onclick = async () => { try { use(await navigator.clipboard.readText()); } catch (e) { $("#cgMsg").textContent = t("cg_manual"); $("#cgKey").focus(); } };
+    $("#cgKey").oninput = () => { if (/^AIza.{30,}$/.test($("#cgKey").value.trim())) use($("#cgKey").value); };
+  });
 }
 function mdLite(s) {
   return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/^#{1,4}\s*(.+)$/gm, "<b>$1</b>").replace(/^\s*[-*]\s+/gm, "• ");
@@ -37,13 +62,14 @@ function mdLite(s) {
 function renderMsgs() {
   const box = $("#aiMsgs");
   if (!AI.msgs.length) {
-    const sug = ["ai_s2", "ai_s5", "ai_s3", "ai_s4", ...(FEAT.money ? ["ai_s1"] : [])].map((k) => t(k));
+    const sug = ["ai_s2", "ai_s5", "ai_s6", "ai_s7"].map((k) => t(k));
     box.innerHTML = `<div class="msg bot">${esc(t("ai_hello", { n: S.profile.name ? " " + S.profile.name.split(" ")[0] : "" }))}</div><div class="suggest">${sug.map((q) => `<button data-sug="${esc(q)}">${esc(q)}</button>`).join("")}</div>`;
     box.querySelectorAll("[data-sug]").forEach((b) => b.onclick = () => aiAsk(b.dataset.sug));
     return;
   }
-  box.innerHTML = AI.msgs.map((m, i) => `<div class="msg ${m.role === "user" ? "me" : "bot"}${m.err ? " err" : ""}">${m.role === "user" ? esc(m.text) : mdLite(m.text)}${m.role !== "user" && !m.err ? `<div class="tools"><button class="chip" data-copy="${i}">${t("copy")}</button><button class="chip" data-cont="${i}">↗ Claude</button></div>` : ""}</div>`).join("")
+  box.innerHTML = AI.msgs.map((m, i) => `<div class="msg ${m.role === "user" ? "me" : "bot"}${m.err ? " err" : ""}">${m.role === "user" ? esc(m.text) : mdLite(m.text)}${m.err && m.connect ? `<div class="tools"><button class="chip" data-connect="1">✨ ${t("connect_gemini")}</button></div>` : ""}${m.role !== "user" && !m.err ? `<div class="tools"><button class="chip" data-copy="${i}">${t("copy")}</button><button class="chip" data-cont="${i}">↗ Claude</button></div>` : ""}</div>`).join("")
     + (AI.busy ? `<div class="msg bot typing"><span></span><span></span><span></span></div>` : "");
+  box.querySelectorAll("[data-connect]").forEach((b) => b.onclick = () => connectGemini());
   box.querySelectorAll("[data-copy]").forEach((b) => b.onclick = () => navigator.clipboard.writeText(AI.msgs[b.dataset.copy].text).then(() => toast(t("copied"))));
   box.querySelectorAll("[data-cont]").forEach((b) => b.onclick = () => openIn("claude", AI.msgs[b.dataset.cont - 1]?.text));
   setTimeout(() => scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }), 50);
@@ -52,21 +78,6 @@ function renderMsgs() {
 /* what the AI is allowed to see — only the switches you turned on */
 async function aiContext() {
   const parts = [];
-  if (AI.ctx.money && FEAT.money) {
-    const key = monthKey(new Date()), m = moneyMonth(key), B = MONEY.data.budget;
-    parts.push(`MONEY (${key}, currency ${MONEY.data.currency}): income ${m.in}, expense ${m.out}, balance ${m.in - m.out}` + (B.total ? `, monthly budget ${B.total}` : "") +
-      `\nBy category: ${spentByCat(key).map(([c, v]) => `${catInfo(c).name} ${v}${B.cats[c] ? ` (limit ${B.cats[c]})` : ""}`).join(", ") || "none"}` +
-      `\nLast month expense: ${moneyMonth(monthKey(new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1))).out}` +
-      `\nBills: ${MONEY.data.bills.map((b) => `${b.name} ${b.amount} due day ${b.day}${b.paid?.[key] ? " (paid)" : ""}`).join("; ") || "none"}` +
-      `\nGoals: ${MONEY.data.goals.map((g) => `${g.name} ${g.saved}/${g.target}`).join("; ") || "none"}` +
-      `\nRecent: ${m.tx.slice(-15).map((x) => `${x.date} ${x.type} ${x.amount} ${catInfo(x.cat, x.type).name}${x.note ? " " + x.note : ""}`).join("; ")}`);
-  }
-  if (AI.ctx.work && S.sheet.url) {
-    try { const d = await sheetData(), a = analyze(d);
-      parts.push(`WORK LOG (${d.tab}): today ${a.today}, this week ${a.week}, this month ${a.month}, total ${a.total}.\n` + a.breakdowns.map((b) => `${b.col}: ${b.items.map(([v, c]) => `${v} ${c}`).join(", ")}`).join("\n") +
-        `\nLatest entries: ${d.rows.slice(-10).map((r) => r.filter(Boolean).join(" | ")).join("\n")}`);
-    } catch (e) { /* skip */ }
-  }
   if (AI.ctx.projects && S.repos) parts.push(`GITHUB PROJECTS: ${S.repos.slice(0, 20).map((r) => `${r.name}${r.description ? " (" + r.description + ")" : ""}`).join("; ")}` +
     (S.feed.length ? `\nRecent activity: ${S.feed.slice(0, 10).map((e) => `${e.icon} ${e.t} ${e.s}`).join("; ")}` : ""));
   return parts.join("\n\n");
@@ -74,20 +85,19 @@ async function aiContext() {
 function systemPrompt(ctx) {
   const p = S.profile;
   return `You are the assistant inside "${p.appName || "Brand Hub"}", a personal app for ${p.name || "the user"}${p.title ? `, ${p.title}` : ""}. ` +
-    `Help with personal branding (LinkedIn/Facebook posts, portfolio), work planning, and personal money management. Be practical, warm and concise; use short lists. ` +
-    `Reply in the same language the user writes in (Bangla script if they write Bangla or Banglish). For money questions give budgeting tips, not investment advice. ` +
+    `Help with personal branding: LinkedIn/Facebook posts, portfolio, GitHub projects and content ideas. Be practical, warm and concise; use short lists. ` +
+    `Reply in the same language the user writes in (Bangla script if they write Bangla or Banglish). ` +
     `Today is ${todayISO()}.` + (ctx ? `\n\nData the user chose to share:\n${ctx}` : "");
 }
 
 async function aiAsk(text) {
   text = (text || "").trim(); if (!text || AI.busy) return;
-  if (!AI.key) { AI.msgs.push({ role: "user", text }); AI.msgs.push({ role: "bot", text: t("ai_no_key"), err: true }); renderMsgs(); return; }
-  if (FEAT.money && /money|spend|খরচ|টাকা|budget|বাজেট|taka|khoroch/i.test(text) && !AI.ctx.money && MONEY.data.tx.length) { AI.ctx.money = true; LS.set("aiCtx", JSON.stringify(AI.ctx)); renderCtx(); toast(t("ctx_money_on")); }
+  if (!aiReady()) { AI.msgs.push({ role: "user", text }); AI.msgs.push({ role: "bot", text: t("ai_no_key"), err: true }); renderMsgs(); return; }
   AI.msgs.push({ role: "user", text }); AI.busy = true; renderMsgs(); loadAI();
   try {
     const reply = await callAI(systemPrompt(await aiContext()), AI.msgs.filter((m) => !m.err).slice(-12));
     AI.msgs.push({ role: "bot", text: reply.trim() });
-  } catch (e) { AI.msgs.push({ role: "bot", text: t("ai_error") + " " + (e.message || e), err: true }); }
+  } catch (e) { AI.msgs.push({ role: "bot", text: (e.limit ? "" : t("ai_error") + " ") + (e.message || e), err: true }); }
   AI.busy = false; AI.msgs = AI.msgs.slice(-40); LS.set("aiMsgs", JSON.stringify(AI.msgs)); loadAI();
 }
 async function geminiModel() {
@@ -98,8 +108,22 @@ async function geminiModel() {
     .map((m) => m.name.replace("models/", "")).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
   AI.model = ok[0] || "gemini-2.0-flash"; LS.set("aiModel", AI.model); return AI.model;
 }
+const proxyUrl = () => S.appCfg?.aiProxyUrl || "";
+const aiReady = () => AI.prov === "builtin" || !!AI.key;
 async function callAI(system, history) {
   if (DEMO) { await sleep(900); return t("ai_demo_reply"); }
+  if (AI.prov === "builtin") {
+    // 1) the owner's shared Gemini (if set up), 2) otherwise or when today's share is used up: free Pollinations AI
+    if (proxyUrl()) {
+      try {
+        const r = await fetch(proxyUrl(), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ system, device: deviceId(), messages: history.map((m) => ({ role: m.role === "user" ? "user" : "model", text: m.text })) }) });
+        const d = await r.json();
+        if (d.ok) { AI.via = "gemini"; return d.text; }
+      } catch (e) { /* fall through to the free fallback */ }
+    }
+    return freeAI(system, history);
+  }
   const P = AI_PROVIDERS[AI.prov], model = AI.model || P.model;
   const msgs = history.map((m) => ({ role: m.role === "user" ? "user" : "assistant", content: m.text }));
   if (AI.prov === "gemini") {
@@ -143,20 +167,53 @@ $("#aiSend").onclick = () => { const v = aiIn.value; aiIn.value = ""; aiIn.style
 
 /* settings (in Me) */
 function loadAISettings() {
-  $("#aiProv").innerHTML = Object.entries(AI_PROVIDERS).map(([k, p]) => `<option value="${k}" ${k === AI.prov ? "selected" : ""}>${p.name}</option>`).join("");
+  $("#aiShared").hidden = !isOwner(); $("#aiProxy").value = proxyUrl();
+  $("#aiKeyRow").hidden = AI.prov === "builtin";
+  $("#aiProv").innerHTML = Object.entries(AI_PROVIDERS).filter(([k]) => k !== "builtin" || proxyUrl()).map(([k, p]) => `<option value="${k}" ${k === AI.prov ? "selected" : ""}>${p.name}</option>`).join("");
   $("#aiKey").value = DEMO ? "" : AI.key; $("#aiModel").value = AI.model; $("#aiModel").placeholder = AI_PROVIDERS[AI.prov].model || t("auto_pick");
   const P = AI_PROVIDERS[AI.prov]; $("#aiKeyLink").href = P.link; $("#aiKeyLink").textContent = t("get_key", { p: P.name.split(" (")[0] }) + " ↗";
   $("#stAi").textContent = AI.key ? "✓" : ""; $("#stAi").className = "state" + (AI.key ? " ok" : "");
 }
-$("#aiProv").onchange = () => { AI.prov = $("#aiProv").value; AI.model = ""; $("#aiModel").value = ""; const P = AI_PROVIDERS[AI.prov];
+$("#aiProv").onchange = () => { AI.prov = $("#aiProv").value; $("#aiKeyRow").hidden = AI.prov === "builtin"; AI.model = ""; $("#aiModel").value = ""; const P = AI_PROVIDERS[AI.prov];
   $("#aiModel").placeholder = P.model || t("auto_pick"); $("#aiKeyLink").href = P.link; $("#aiKeyLink").textContent = t("get_key", { p: P.name.split(" (")[0] }) + " ↗"; };
 $("#aiSave").onclick = async () => {
   if (DEMO) return toast(t("demo_only"));
   AI.prov = $("#aiProv").value; AI.key = $("#aiKey").value.trim(); AI.model = $("#aiModel").value.trim();
   LS.set("aiProv", AI.prov); LS.set("aiKey", AI.key); LS.set("aiModel", AI.model);
-  if (!AI.key) { loadAISettings(); return; }
+  if (!aiReady()) { loadAISettings(); return; }
   const btn = $("#aiSave"); busy(btn, true, t("checking"));
   try { const r = await callAI("Reply with exactly: OK", [{ role: "user", text: "ping" }]); $("#aiMsg").textContent = `✅ ${t("ai_works")} (${AI.model || AI_PROVIDERS[AI.prov].model}) · ${r.slice(0, 20)}`; }
   catch (e) { $("#aiMsg").textContent = "❌ " + (e.message || e); }
   busy(btn, false); loadAISettings();
 };
+
+$("#aiConnectBtn").onclick = connectGemini;
+$("#aiProxySave").onclick = async () => {
+  const u = $("#aiProxy").value.trim();
+  if (u && !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(u)) return toast(t("ai_proxy_bad"), 5000);
+  const btn = $("#aiProxySave"); busy(btn, true, t("checking"));
+  try {
+    if (u) { const d = await fetch(u).then((r) => r.json()); if (d.app !== "brand-hub-ai") throw new Error(t("ai_proxy_bad")); }
+    await saveAppConfig({ aiProxyUrl: u });
+    if (u && !AI.key) { AI.prov = "builtin"; LS.set("aiProv", "builtin"); }
+    $("#aiProxyMsg").textContent = "✅ " + t("ai_proxy_saved");
+  } catch (e) { $("#aiProxyMsg").textContent = "❌ " + (e.message || e); }
+  busy(btn, false); loadAISettings();
+};
+
+/* Free AI with no login and no key: Pollinations.ai (open source, anonymous; limited by IP to about 1 question every 15 seconds) */
+async function freeAI(system, history) {
+  const messages = [{ role: "system", content: system }, ...history.map((m) => ({ role: m.role === "user" ? "user" : "assistant", content: m.text }))];
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const r = await fetch("https://text.pollinations.ai/openai", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ model: "openai", messages, private: true, referrer: "brand-hub" }) }).catch(() => null);
+    if (r && r.ok) {
+      const raw = await r.text(); let txt = raw;
+      try { const d = JSON.parse(raw); txt = d.choices?.[0]?.message?.content ?? raw; } catch (e) { /* plain text answer */ }
+      AI.via = "free"; return txt;
+    }
+    if (r && r.status === 429 && attempt === 0) { await sleep(15000); continue; }   // busy: wait once, then retry
+    break;
+  }
+  throw new Error(t("ai_free_busy"));
+}

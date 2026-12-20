@@ -5,44 +5,16 @@ async function loadHome() {
   $("#helloDate").textContent = fmt(new Date(), { weekday: "long", day: "numeric", month: "long" });
   $("#helloName").textContent = `${t(h < 12 ? "good_morning" : h < 17 ? "good_afternoon" : "good_evening")}${S.profile.name ? ", " + S.profile.name.split(" ")[0] : ""}`;
   const attn = [];
-  $("#homeMoney").hidden = !FEAT.money; $("#addFeatures").hidden = FEAT.money;
-  if (FEAT.money) homeMoney(attn);
+  renderOtherApps();
   renderAttention(attn);
   if (!S.token) {
     ["#hRate", "#hProjects"].forEach((x) => { $(x).textContent = "–"; }); $("#hRuns").textContent = t("not_connected");
     $("#hNextPost").textContent = "";
     $("#feedMini").innerHTML = `<div class="empty">${t("connect_github_hint")}<br><button class="btn sec small" style="margin:10px auto 0" data-goto="me" data-open="sec-connect">${t("connect_now")}</button></div>`;
   }
-  const jobs = [homeTasks(), S.token ? homeGithub(attn) : Promise.resolve()];
+  const jobs = [S.token ? homeGithub(attn) : Promise.resolve(), renderHomeChannels(attn)];
   await Promise.allSettled(jobs);
   renderAttention(attn);
-}
-
-function homeMoney(attn) {
-  const m = moneyMonth(monthKey(new Date()));
-  const budget = MONEY.data.budget.total;
-  const left = budget ? budget - m.out : m.in - m.out;
-  countUp($("#hMoneyLeft"), left, (v) => money(v, v < 0));
-  const pct = budget ? Math.min(100, (m.out / budget) * 100) : m.in ? Math.min(100, (m.out / m.in) * 100) : 0;
-  const bar = $("#hBudgetBar"); bar.style.width = pct + "%";
-  $("#hBudgetTxt").textContent = budget ? t("budget_used", { p: Math.round(pct), b: money(budget) }) : m.in ? t("of_income_spent", { p: Math.round(pct) }) : t("set_budget_hint");
-  const today = todayISO();
-  countUp($("#hSpentToday"), MONEY.data.tx.filter((x) => x.type === "expense" && x.date === today).reduce((s, x) => s + x.amount, 0), (v) => money(v));
-  // last 7 days spending
-  const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return todayISO(d); });
-  const vals = days.map((d) => MONEY.data.tx.filter((x) => x.type === "expense" && x.date === d).reduce((s, x) => s + x.amount, 0));
-  chart("chSpend7", { type: "bar", data: { labels: days.map((d) => fmt(d + "T00:00", { weekday: "short" })), datasets: [{ data: vals, backgroundColor: days.map((d) => (d === today ? S.profile.accent : "rgba(255,255,255,.16)")), borderRadius: 8, borderSkipped: false }] },
-    options: { scales: { x: { grid: { display: false } }, y: { display: false, beginAtZero: true } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => money(c.raw) } } } } });
-  // attention: bills due, over budget
-  dueBills(4).forEach((b) => attn.push({ kind: b.days < 0 ? "bad" : "warn", icon: "🧾", title: t(b.days < 0 ? "bill_overdue" : b.days === 0 ? "bill_today" : "bill_soon", { n: b.name, d: numLoc(b.days) }), sub: money(b.amount), go: () => { go("money"); setMoneyTab("planner"); } }));
-  if (budget && m.out > budget) attn.push({ kind: "bad", icon: "⚠️", title: t("over_budget"), sub: money(m.out - budget), go: () => go("money") });
-  overCats().forEach((c) => attn.push({ kind: "warn", icon: c.emoji, title: t("cat_over", { c: c.name }), sub: `${money(c.spent)} / ${money(c.limit)}`, go: () => { go("money"); setMoneyTab("planner"); } }));
-}
-
-async function homeTasks() {
-  if (!S.sheet.url) { $("#hTasksToday").textContent = "–"; $("#hTasksMonth").textContent = "–"; $("#hTasksSub").textContent = t("not_connected"); return; }
-  try { const a = analyze(await sheetData()); countUp($("#hTasksToday"), a.today); countUp($("#hTasksMonth"), a.month); $("#hTasksSub").textContent = t("n_this_week", { n: numLoc(a.week) }); }
-  catch (e) { $("#hTasksSub").textContent = t("sheet_error"); }
 }
 
 async function homeGithub(attn) {
@@ -111,39 +83,40 @@ function renderAttention(list) {
   box.querySelectorAll("[data-attn]").forEach((b) => b.onclick = () => list[b.dataset.attn].go());
 }
 
-/* ---------- "+" quick add, grouped by category ---------- */
-function quickItems() {
-  const g = [
-    ["cat_brand", [["post", "✍️", "ap_new", "q_post"], ["ai", "✨", "ask_ai", "q_ai"]]],
-    ["cat_work", [["task", "📋", "add_task", "q_task"]]],
-  ];
-  if (FEAT.money) g.push(["cat_money", [["expense", "💸", "add_expense", "q_expense"], ["income", "💰", "add_income", "q_income"], ["bill", "🧾", "add_bill", "q_bill"]]]);
-  return g;
+/* ---------- other apps in the family (separate apps, same Google login) ---------- */
+const OTHER_APPS = [
+  { id: "taka", icon: "৳", name: "app_taka", sub: "app_taka_sub", path: "taka/" },
+  { id: "worklog", icon: "📋", name: "app_worklog", sub: "app_worklog_sub", path: "", soon: true },
+];
+function otherAppUrl(a) { if (!a.path) return ""; const h = location.hostname; return h.endsWith(".github.io") ? `${location.origin}/${a.path}` : `https://shbappy-pro.github.io/${a.path}`; }
+function renderOtherApps(sel = "#otherApps") {
+  $(sel).innerHTML = `<div class="applist">${OTHER_APPS.map((a) => a.soon
+    ? `<div class="app off"><span class="emoji">${a.icon}</span><span class="sp"><b>${t(a.name)}</b><small>${t(a.sub)} · ${t("coming_soon")}</small></span></div>`
+    : `<a class="app" href="${otherAppUrl(a)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="emoji">${a.icon}</span><span class="sp"><b>${t(a.name)}</b><small>${t(a.sub)}</small></span><span class="muted">↗</span></a>`).join("")}</div>`;
 }
-$("#fab").onclick = () => openSheet(t("quick_add"), quickItems().map(([cat, items]) => `<div class="sec" style="margin:14px 2px 8px"><b>${t(cat)}</b></div><div class="quick">${items.map(([q, e, ti, sub]) => `<button data-q="${q}"><span>${e}</span><b>${t(ti)}</b><small>${t(sub)}</small></button>`).join("")}</div>`).join(""), (box) => {
+
+/* ---------- "+" quick add ---------- */
+$("#fab").onclick = () => openSheet(t("quick_add"), `<div class="quick">
+  <button data-q="post"><span>✍️</span><b>${t("ap_new")}</b><small>${t("q_post")}</small></button>
+  <button data-q="aipost"><span>✨</span><b>${t("q_aipost")}</b><small>${t("q_aipost_sub")}</small></button>
+  <button data-q="preview"><span>👀</span><b>${t("btn_preview")}</b><small>${t("q_preview_sub")}</small></button>
+  <button data-q="ai"><span>💬</span><b>${t("ask_ai")}</b><small>${t("q_ai")}</small></button></div>`, (box) => {
   box.querySelectorAll("[data-q]").forEach((b) => b.onclick = () => {
     const q = b.dataset.q;
-    if (q === "expense" || q === "income") return txSheet({ type: q });
-    if (q === "task") return openTaskSheet();
-    if (q === "bill") return billSheet();
     if (q === "ai") return go("ai");
-    go("content"); apTab = "new"; loadAutopost(); setTimeout(() => $("#qText").focus(), 300);
+    if (q === "aipost") { go("ai"); return aiAsk(t("ai_s5")); }
+    go("content");
+    if (q === "preview") { apTab = "dash"; loadAutopost(); return setTimeout(() => $("#btnPreview").click(), 400); }
+    apTab = "new"; loadAutopost(); setTimeout(() => $("#qText").focus(), 300);
   });
 });
 
-/* ---------- app launcher: every feature, by category ---------- */
+/* ---------- app launcher ---------- */
 $("#appsBtn").onclick = () => {
-  const cats = [
-    ["cat_brand", [["projects", "📦", "nav_projects", "app_projects"], ["content", "🚀", "nav_content", "app_content"], ["ai", "✨", "ai_assistant", "app_ai"]]],
-    ["cat_work", [["work", "📋", "nav_work", "app_work"]]],
-    ["extras", [["money", "💰", "money_manager", FEAT.money ? "app_money" : "app_money_off"]]],
-    ["app_cat", [["me", "👤", "nav_me", "app_me"]]],
-  ];
-  openSheet(t("all_apps"), `<div class="applist">${cats.map(([c, items]) => `<div class="sec"><b>${t(c)}</b></div>` + items.map(([v, e, ti, sub]) =>
-    `<button class="app ${v === "money" && !FEAT.money ? "off" : ""}" data-app="${v}"><span class="emoji">${e}</span><span class="sp"><b>${t(ti)}</b><small>${t(sub)}</small></span><span class="muted">›</span></button>`).join("")).join("")}</div>`, (box) => {
-    box.querySelectorAll("[data-app]").forEach((b) => b.onclick = () => {
-      if (b.dataset.app === "money" && !FEAT.money) { go("me"); const d = $("#sec-extras"); d.open = true; setTimeout(() => d.scrollIntoView({ behavior: "smooth" }), 150); return; }
-      go(b.dataset.app);
-    });
+  const own = [["projects", "📦", "nav_projects", "app_projects"], ["content", "🚀", "nav_content", "app_content"], ["ai", "✨", "ai_assistant", "app_ai"], ["me", "👤", "nav_me", "app_me"]];
+  openSheet(t("all_apps"), `<div class="applist">${own.map(([v, e, ti, sub]) => `<button class="app" data-app="${v}"><span class="emoji">${e}</span><span class="sp"><b>${t(ti)}</b><small>${t(sub)}</small></span><span class="muted">›</span></button>`).join("")}</div>
+    <div class="sec" style="margin:18px 2px 8px"><b>${t("other_apps")}</b></div><div id="otherApps2"></div>`, (box) => {
+    box.querySelectorAll("[data-app]").forEach((b) => b.onclick = () => go(b.dataset.app));
+    renderOtherApps("#otherApps2");
   });
 };

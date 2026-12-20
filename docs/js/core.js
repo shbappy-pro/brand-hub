@@ -33,7 +33,6 @@ function applyI18n() {
   $$("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
   $("#projSearch").placeholder = t("search_projects");
   $("#qText").placeholder = t("post_placeholder");
-  $("#mSearch").placeholder = t("search_tx");
   $("#aiInput").placeholder = t("ai_placeholder");
   $$("#langSeg button").forEach((b) => b.classList.toggle("on", b.dataset.l === S.lang));
 }
@@ -83,7 +82,7 @@ $("#sheet").addEventListener("click", (e) => { if (e.target.id === "sheet") clos
 /* money + numbers */
 function money(n, sign) {
   const v = Math.round(Math.abs(n || 0)).toLocaleString(S.lang === "bn" ? "bn-BD" : "en-IN");
-  return (sign && n < 0 ? "−" : sign && n > 0 ? "+" : "") + (MONEY?.data?.currency || "৳") + v;
+  return (sign && n < 0 ? "−" : sign && n > 0 ? "+" : "") + "৳" + v;
 }
 const numLoc = (n) => Number(n || 0).toLocaleString(S.lang === "bn" ? "bn-BD" : "en-IN");
 function countUp(el, to, f = numLoc) {
@@ -185,7 +184,7 @@ async function loadRemoteProfile() {
     const ac = await fetch("app.json", { cache: "no-store" }).then((x) => (x.ok ? x.json() : {})).catch(() => ({}));
     const r = await fetch("profile.json", { cache: "no-store" });
     const remote = r.ok ? await r.json() : {};
-    S.appCfg = { googleClientId: ac.googleClientId || remote.googleClientId || "" };
+    S.appCfg = { ...ac, googleClientId: ac.googleClientId || remote.googleClientId || "" };
     // profile.json is the OWNER's profile: only the owner's devices use it, other users keep their own
     if (isOwner() && (remote.updated || 0) > (S.profile.updated || 0)) {
       S.profile = { ...DEFAULT_PROFILE, ...remote }; LS.set("profile", JSON.stringify(S.profile));
@@ -195,6 +194,16 @@ async function loadRemoteProfile() {
   } catch (e) { /* offline or first run */ }
 }
 const isOwner = () => LS.get("isOwner") === "1";
+/* app.json = public settings shared with everyone who opens this app (owner writes it) */
+async function saveAppConfig(patch) {
+  S.appCfg = { ...(S.appCfg || {}), ...patch };
+  const repo = appRepo(); if (!repo || DEMO || !S.token || !isOwner()) return false;
+  const f = await getFile(`${APP_DIR}/app.json`, repo);
+  let cur = {}; try { cur = f ? JSON.parse(b64dec(f.content)) : {}; } catch (e) { /* new */ }
+  await putFile(`${APP_DIR}/app.json`, b64enc(JSON.stringify({ ...cur, ...patch }, null, 2)), "app: shared settings", f?.sha, repo);
+  return true;
+}
+const deviceId = () => { let d = localStorage.getItem("deviceId"); if (!d) { d = uid(); localStorage.setItem("deviceId", d); } return d; };
 function setOwner(login) {
   const repo = appRepo(); LS.set("isOwner", repo && login && repo.split("/")[0].toLowerCase() === login.toLowerCase() ? "1" : "0");
 }
@@ -225,10 +234,9 @@ function resizeImage(file, size, type = "image/jpeg") {
 }
 
 /* ---------------- navigation ---------------- */
-const FEAT = { money: LS.get("featMoney") === "1" };
-const VIEW_TITLES = { home: "nav_home", projects: "nav_projects", content: "nav_content", work: "nav_work", money: "nav_money", me: "nav_me", ai: "ai_assistant" };
+const VIEW_TITLES = { home: "nav_home", projects: "nav_projects", content: "nav_content", me: "nav_me", ai: "ai_assistant" };
 const NAV_OF = { project: "projects", file: "projects" };
-const LOADERS = { home: () => loadHome(), projects: () => loadProjects(), content: () => loadAutopost(), work: () => loadTasks(), money: () => loadMoney(), me: () => loadSettings(), ai: () => loadAI() };
+const LOADERS = { home: () => loadHome(), projects: () => loadProjects(), content: () => loadAutopost(), me: () => loadSettings(), ai: () => loadAI() };
 function showView(id) {
   $$(".view").forEach((v) => v.classList.toggle("on", v.id === "v-" + id));
   const navId = NAV_OF[id] || id;
@@ -238,7 +246,7 @@ function showView(id) {
   $("#hdrSub").textContent = id === "home" ? (S.profile.appName || "Brand Hub") : fmt(new Date(), { weekday: "long", day: "numeric", month: "long" });
   scrollTo({ top: 0 });
 }
-function go(view) { if (view === "money" && !FEAT.money) view = "me"; const cur = document.querySelector(".view.on")?.id.slice(2); if (view === "ai" && cur && cur !== "ai") S.prevView = cur; closeSheet(); showView(view); LOADERS[view]?.(); }
+function go(view) { const cur = document.querySelector(".view.on")?.id.slice(2); if (view === "ai" && cur && cur !== "ai") S.prevView = cur; closeSheet(); showView(view); LOADERS[view]?.(); }
 $$("nav [data-go]").forEach((b) => b.addEventListener("click", () => go(b.dataset.go)));
 document.addEventListener("click", (e) => {
   const g = e.target.closest("[data-goto]"); if (!g) return;
@@ -246,7 +254,6 @@ document.addEventListener("click", (e) => {
   if (g.dataset.open) { const d = document.getElementById(g.dataset.open); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ behavior: "smooth", block: "start" }), 120); } }
 });
 $("#meBtn").onclick = () => go("me");
-$("#aiBtn").onclick = () => go(document.body.classList.contains("ai-mode") ? (S.prevView || "home") : "ai");
 $("#aiBack").onclick = () => go(S.prevView && LOADERS[S.prevView] ? S.prevView : "home");
 
 /* ---------------- charts ---------------- */
