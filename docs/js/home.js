@@ -12,7 +12,7 @@ async function loadHome() {
     $("#hNextPost").textContent = "";
     $("#feedMini").innerHTML = `<div class="empty">${t("connect_github_hint")}<br><button class="btn sec small" style="margin:10px auto 0" data-goto="me" data-open="sec-connect">${t("connect_now")}</button></div>`;
   }
-  const jobs = [S.token ? homeGithub(attn) : Promise.resolve(), renderHomeChannels(attn)];
+  const jobs = [S.token ? homeGithub(attn) : Promise.resolve(), renderHomeChannels(attn), pfHome()];
   await Promise.allSettled(jobs);
   renderAttention(attn);
 }

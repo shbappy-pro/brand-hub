@@ -1,0 +1,785 @@
+{
+ "version": 1,
+ "timezone": "Asia/Dhaka",
+ "default_time": "20:30",
+ "weekdays": [
+  "Sun",
+  "Tue",
+  "Thu"
+ ],
+ "note": "Portfolio launch calendar. Edit from Brand Hub > Portfolio. Behance and Dribbble are published by hand (no API); social posts are queued automatically after a project is marked published.",
+ "owner_only": [
+  {
+   "title": "Lubdok · E-commerce Marketplace UI/UX Case Study",
+   "behance_draft": "260347069",
+   "note": "Owner publishes this one himself"
+  }
+ ],
+ "items": [
+  {
+   "n": 1,
+   "title": "City Dogs · E-commerce Website UI/UX Case Study",
+   "type": "Website",
+   "date": "2026-12-23",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "dribbble",
+    "flickr"
+   ],
+   "behance_draft": "260347315",
+   "status": "published",
+   "links": {
+    "behance": "https://www.behance.net/gallery/260347315/City-Dogs-E-commerce-Website-UIUX-Case-Study",
+    "dribbble": "https://dribbble.com/shots/28003567-City-Dogs-Pet-Store-E-commerce-Website"
+   },
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "City Dogs · E-commerce Website UI/UX Case Study",
+    "behance_description": "E-commerce website UI/UX case study for City Dogs, a Norwegian online store for dog harnesses, toys and accessories. The brand wanted shopping to feel as fun as a walk in the park. I designed a bright, playful storefront with collection and product pages, cart drawers, account pages and a blog, in 30+ desktop and mobile screens. Tools: Figma, Photoshop. Open for UI/UX projects: shbappy.pro@gmail.com",
+    "behance_tags": "e-commerce website, pet store, UI/UX case study, Shopify design, web design, mobile UI, online store, landing page, Figma, product page",
+    "categories": "Web Design, UI/UX, Interaction Design",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "City Dogs · Pet Store E-commerce Website",
+    "dribbble_tags": "ecommerce, pet store, web design, shopify, ui, mobile",
+    "linkedin": "How do you make buying a dog harness feel fun? For City Dogs, a Norwegian pet store, I designed a candy-pink storefront with 30+ desktop and mobile screens: collections, product pages, cart, account and blog. Full case study in the comments. #uidesign #ecommercedesign #webdesign",
+    "instagram": "City Dogs 🐶 a playful e-commerce website for a Norwegian pet store. Swipe to see the homepage, product pages and mobile screens. Full case study on Behance (link in bio). #uidesign #uxdesign #webdesign #ecommercedesign #shopifydesign #uiux #figma #casestudy #productdesign #designinspiration #petstore #dogaccessories",
+    "x": "New case study: City Dogs, a pet store e-commerce website. 30+ desktop and mobile screens, candy pink and lilac, made in Figma. [Behance link] #UIDesign #WebDesign",
+    "pinterest": "Pet Store E-commerce Website Design · City Dogs UI/UX | Playful online store design for dog accessories: homepage, product page, cart and mobile UI. Website design inspiration by SH Bappy."
+   },
+   "published": "2026-12-23",
+   "figma": "Presentation file, CITYDOGS"
+  },
+  {
+   "n": 2,
+   "title": "MVPfy · Startup Social Media Carousel Design",
+   "type": "Social",
+   "date": "2026-12-27",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "flickr"
+   ],
+   "behance_draft": "260360513",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "MVPfy · Startup Social Media Carousel Design",
+    "behance_description": "Social media post and carousel design for MVPfy, a startup studio that helps founders turn ideas into products. I built one consistent content system for Instagram and LinkedIn: educational carousels, tips, launch announcements and brand posts, in 1080 × 1350. Tools: Figma, Photoshop. Available for social media design: shbappy.pro@gmail.com",
+    "behance_tags": "social media design, carousel design, Instagram post, LinkedIn post, startup branding, content design, SaaS marketing, post template, graphic design, Figma",
+    "categories": "Graphic Design, Social Media, Advertising",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "",
+    "dribbble_tags": "",
+    "linkedin": "Startup content has to teach fast. For MVPfy I designed a carousel system that turns founder tips into swipeable posts, in a black and white style that stays recognisable in a busy feed. Project in the comments. #socialmediadesign #startup",
+    "instagram": "Carousels that teach and convert. Social media design for MVPfy, a startup studio. Swipe through 18 posts from the series. #socialmediadesign #instagramdesign #carouseldesign #graphicdesign #socialmediamarketing #contentdesign #brandcontent #postdesign #designinspiration #bangladeshidesigner #startupmarketing",
+    "x": "Designing a carousel system for a startup studio: 18 posts for MVPfy, one visual language. [Behance link] #SocialMediaDesign",
+    "pinterest": "Startup Instagram Carousel Design Ideas · MVPfy | Black and white educational carousel templates for startups and SaaS brands. Social media design by SH Bappy."
+   },
+   "figma": "Portfolio file, page _Behance Social (export), S01"
+  },
+  {
+   "n": 3,
+   "title": "The ETC · Brand Identity and Brand Guidelines",
+   "type": "Branding",
+   "date": "2026-12-29",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "flickr"
+   ],
+   "behance_draft": "260361025",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "The ETC · Brand Identity and Brand Guidelines",
+    "behance_description": "Brand identity and brand guidelines for The ETC, a media agency in Chattogram, plus its sub-brands ETC Studio and ETC Language Club, the Jaad Show personal brand and a set of logos. Work includes logo system, colour, typography, stationery and a full brand book. Tools: Illustrator, Photoshop. Branding enquiries: shbappy.pro@gmail.com",
+    "behance_tags": "brand identity, logo design, brand guidelines, brand book, visual identity, stationery design, media agency, typography, Illustrator, branding",
+    "categories": "Branding, Graphic Design",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "",
+    "dribbble_tags": "",
+    "linkedin": "As Creative Lead at The ETC I built the agency’s identity from the logo up: brand book, sub-brands for ETC Studio and ETC Language Club, and stationery. Full project in the comments. #branding #brandidentity",
+    "instagram": "The ETC, brand identity and guidelines. Logo, colours, type and a full brand book for a media agency and its sub-brands. + Brand hashtag set",
+    "x": "Brand identity and brand book for The ETC, a media agency in Chattogram, with two sub-brands. [Behance link] #Branding #LogoDesign",
+    "pinterest": "Media Agency Brand Identity and Brand Guidelines | Logo system, brand book pages and stationery mockups. Branding inspiration by SH Bappy."
+   },
+   "figma": "Portfolio file, page _Behance Social (export), C01"
+  },
+  {
+   "n": 4,
+   "title": "Kimbo · Shopify Coffee Store UI/UX Case Study",
+   "type": "Website",
+   "date": "2026-12-31",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "dribbble",
+    "flickr"
+   ],
+   "behance_draft": "260347139",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "Kimbo · Shopify Coffee Store UI/UX Case Study",
+    "behance_description": "Shopify coffee store UI/UX case study for Kimbo, the Italian espresso brand. I designed a bold red storefront with homepage, collection, product and bundle pages, subscriptions and the brand story, for desktop and mobile. Tools: Figma, Photoshop. Open for Shopify design projects: shbappy.pro@gmail.com",
+    "behance_tags": "Shopify design, coffee website, e-commerce website, UI/UX case study, web design, product page, online store, mobile UI, Figma, landing page",
+    "categories": "Web Design, UI/UX, Interaction Design",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "Kimbo · Shopify Coffee Store Website",
+    "dribbble_tags": "shopify, coffee, ecommerce, web design, ui, product page",
+    "linkedin": "From bean to checkout: I designed the Shopify storefront for Kimbo coffee, with bundles, subscriptions and comparison tables that make choosing a blend easy. Case study in the comments. #shopifydesign #uidesign",
+    "instagram": "Kimbo ☕ a Shopify coffee store, from bean to checkout. Swipe for the homepage, product and mobile screens. #uidesign #uxdesign #webdesign #ecommercedesign #shopifydesign #uiux #figma #casestudy #productdesign #designinspiration #coffeebrand",
+    "x": "Shopify storefront for Kimbo coffee: bundles, subscriptions, product comparison. [Behance link] #ShopifyDesign #UIDesign",
+    "pinterest": "Coffee Shopify Store Website Design · Kimbo | Red espresso e-commerce website with product, bundle and subscription pages. Shopify design inspiration by SH Bappy."
+   },
+   "figma": "Presentation file, KIMBO"
+  },
+  {
+   "n": 5,
+   "title": "The ETC · Media Agency Social Media Design",
+   "type": "Social",
+   "date": "2027-01-03",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "flickr"
+   ],
+   "behance_draft": "260360607",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "The ETC · Media Agency Social Media Design",
+    "behance_description": "Social media design for The ETC, a media agency in Chattogram where I lead design. Agency branding posts, service promotions, client campaigns and event content, all built on The ETC identity. Tools: Photoshop, Illustrator, Figma. shbappy.pro@gmail.com",
+    "behance_tags": "social media design, agency marketing, Instagram post, Facebook post, campaign design, Bangla typography, content design, graphic design, branding, Photoshop",
+    "categories": "Graphic Design, Social Media, Advertising",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "",
+    "dribbble_tags": "",
+    "linkedin": "Content that stops the scroll: a selection of posts I lead at The ETC, from agency branding to client campaigns in Bangla and English. #socialmediadesign",
+    "instagram": "Stories that stop the scroll. Social posts for The ETC media agency. #socialmediadesign #instagramdesign #carouseldesign #graphicdesign #socialmediamarketing #contentdesign #brandcontent #postdesign #designinspiration #bangladeshidesigner #banglatypography",
+    "x": "Agency social media design for The ETC, Chattogram. 18 posts, one identity. [Behance link] #GraphicDesign",
+    "pinterest": "Media Agency Social Media Post Design | Bangla and English agency posts, campaigns and event creatives by SH Bappy."
+   },
+   "figma": "Portfolio file, page _Behance Social (export), S03"
+  },
+  {
+   "n": 6,
+   "title": "Mobile App UI Design · E-commerce, Health and Fintech",
+   "type": "App UI",
+   "date": "2027-01-05",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "flickr"
+   ],
+   "behance_draft": "260361075",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "Mobile App UI Design · E-commerce, Health and Fintech",
+    "behance_description": "Mobile app UI design for e-commerce, health and fintech products: Uparzon Health, UBazar grocery, Simplelife, an online pharmacy, ForexPixel and Ludo Masters, plus the Vimory case study. 150+ screens covering onboarding, browsing, cart and checkout. Tools: Figma, Adobe XD. shbappy.pro@gmail.com",
+    "behance_tags": "mobile app design, app UI, e-commerce app, grocery app, health app, fintech app, UI/UX, iOS design, Android app, Figma",
+    "categories": "UI/UX, App Design",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "",
+    "dribbble_tags": "",
+    "linkedin": "Seven apps, one goal: make every tap feel easy. A collection of my mobile UI work across grocery, health commerce, pharmacy, fintech and games. #mobileappdesign #uiux",
+    "instagram": "Apps people enjoy using. Mobile UI for grocery, health, pharmacy and fintech. + #appdesign #mobileui #uiux #figma #uidesign #appui #iosdesign #androidapp",
+    "x": "7 mobile apps, 150+ screens: grocery, health, pharmacy, fintech and a game. [Behance link] #AppDesign #UIUX",
+    "pinterest": "Grocery and Health App UI Design Inspiration | Mobile app screens for e-commerce, pharmacy and fintech by SH Bappy."
+   },
+   "figma": "Portfolio file, page _Behance Social (export), C03"
+  },
+  {
+   "n": 7,
+   "title": "Hexitt · Glassware E-commerce Website UI/UX",
+   "type": "Website",
+   "date": "2027-01-07",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "dribbble",
+    "flickr"
+   ],
+   "behance_draft": "260347261",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "Hexitt · Glassware E-commerce Website UI/UX",
+    "behance_description": "E-commerce website UI/UX case study for Hexitt, a glassware brand. Clean product-first storefront with homepage, collection, product and account pages, designed for desktop and mobile. Tools: Figma, Photoshop. shbappy.pro@gmail.com",
+    "behance_tags": "e-commerce website, glassware store, UI/UX case study, Shopify design, web design, product page, mobile UI, home decor, Figma, online store",
+    "categories": "Web Design, UI/UX, Interaction Design",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "Hexitt · Glassware E-commerce Website",
+    "dribbble_tags": "ecommerce, home decor, web design, shopify, ui",
+    "linkedin": "Glass is about light and detail, so the Hexitt storefront gets out of the way and lets products shine. New e-commerce case study in the comments. #ecommercedesign #uidesign",
+    "instagram": "Hexitt, a glassware e-commerce website. Product first, clutter free. #uidesign #uxdesign #webdesign #ecommercedesign #shopifydesign #uiux #figma #casestudy #productdesign #designinspiration #homedecor",
+    "x": "E-commerce website for Hexitt glassware, desktop and mobile. [Behance link] #WebDesign",
+    "pinterest": "Glassware E-commerce Website Design · Hexitt | Minimal home decor online store UI by SH Bappy."
+   },
+   "figma": "Presentation file, HEXITT"
+  },
+  {
+   "n": 8,
+   "title": "Noundesign · Agency Social Media and LinkedIn Banners",
+   "type": "Social",
+   "date": "2027-01-10",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "flickr"
+   ],
+   "behance_draft": "260360579",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "Noundesign · Agency Social Media and LinkedIn Banners",
+    "behance_description": "Social media and LinkedIn banner design for Noundesign, a remote digital agency. Carousels, square posts and wide banners that present the studio’s work and thinking in a dark blue system. Tools: Figma, Photoshop. shbappy.pro@gmail.com",
+    "behance_tags": "social media design, LinkedIn banner, carousel design, agency branding, Instagram post, content design, B2B marketing, graphic design, Figma, post template",
+    "categories": "Graphic Design, Social Media, Advertising",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "",
+    "dribbble_tags": "",
+    "linkedin": "Bold ideas, shipped daily: the social and LinkedIn system I designed for Noundesign, from carousels to wide banners. #socialmediadesign #linkedinmarketing",
+    "instagram": "Carousels, posts and banners for Noundesign. #socialmediadesign #instagramdesign #carouseldesign #graphicdesign #socialmediamarketing #contentdesign #brandcontent #postdesign #designinspiration #bangladeshidesigner #agencylife",
+    "x": "Social media system for Noundesign: carousels, square posts, LinkedIn banners. [Behance link] #SocialMediaDesign",
+    "pinterest": "Agency LinkedIn Banner and Carousel Design | Dark blue B2B social media templates by SH Bappy."
+   },
+   "figma": "Portfolio file, page _Behance Social (export), S02"
+  },
+  {
+   "n": 9,
+   "title": "Website Design Templates · Shopify, WordPress, Wix",
+   "type": "Web templates",
+   "date": "2027-01-12",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "flickr"
+   ],
+   "behance_draft": "260361149",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "Website Design Templates · Shopify, WordPress, Wix",
+    "behance_description": "Website design templates for Shopify, WordPress and Wix, plus agency sites, hero sections, a business web app and email newsletters made for Envato. 100+ screens. Tools: Figma, Adobe XD. shbappy.pro@gmail.com",
+    "behance_tags": "website template, Shopify theme, WordPress design, Wix website, landing page, hero section, email newsletter, web app, UI design, Figma",
+    "categories": "Web Design, UI/UX",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "",
+    "dribbble_tags": "",
+    "linkedin": "One designer, every platform: Shopify, WordPress, Wix, web apps and email. A collection of my website templates. #webdesign #shopify #wordpress",
+    "instagram": "Websites for every platform. #uidesign #uxdesign #webdesign #ecommercedesign #shopifydesign #uiux #figma #casestudy #productdesign #designinspiration #wordpressdesign #wixwebsite",
+    "x": "100+ website screens for Shopify, WordPress and Wix in one project. [Behance link] #WebDesign",
+    "pinterest": "Shopify, WordPress and Wix Website Template Designs | Landing pages, hero sections and newsletters by SH Bappy."
+   },
+   "figma": "Portfolio file, page _Behance Social (export), C02"
+  },
+  {
+   "n": 10,
+   "title": "Fabel · Skin and Wellness Shopify Website UI/UX",
+   "type": "Website",
+   "date": "2027-01-14",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "dribbble",
+    "flickr"
+   ],
+   "behance_draft": "260347201",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "Fabel · Skin and Wellness Shopify Website UI/UX",
+    "behance_description": "Skin and wellness Shopify website UI/UX case study for Fabel. Calm, editorial storefront with homepage, product pages, collections and mobile screens. Tools: Figma, Photoshop. shbappy.pro@gmail.com",
+    "behance_tags": "skincare website, Shopify design, beauty e-commerce, UI/UX case study, wellness brand, web design, product page, mobile UI, Figma, online store",
+    "categories": "Web Design, UI/UX, Interaction Design",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "Fabel · Skincare Shopify Website",
+    "dribbble_tags": "skincare, beauty, shopify, ecommerce, web design",
+    "linkedin": "Skincare shoppers want calm and trust. The Fabel storefront uses soft colour and editorial layouts to deliver both. #shopifydesign #beautybrand",
+    "instagram": "Fabel, a skin and wellness Shopify store. #uidesign #uxdesign #webdesign #ecommercedesign #shopifydesign #uiux #figma #casestudy #productdesign #designinspiration #skincarebrand",
+    "x": "Skincare Shopify store design for Fabel. [Behance link] #ShopifyDesign",
+    "pinterest": "Skincare Shopify Website Design · Fabel | Beauty and wellness e-commerce UI by SH Bappy."
+   },
+   "figma": "Presentation file, FABEL"
+  },
+  {
+   "n": 11,
+   "title": "Chattagram Metropolitan Hospital · Healthcare Social Media",
+   "type": "Social",
+   "date": "2027-01-17",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "flickr"
+   ],
+   "behance_draft": "260360723",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "Chattagram Metropolitan Hospital · Healthcare Social Media",
+    "behance_description": "Healthcare social media design for Chattagram Metropolitan Hospital: health awareness posts, doctor and service promotions, national days and campaign creatives, made over two years as Digital Promotional Officer. Tools: Photoshop, Illustrator. shbappy.pro@gmail.com",
+    "behance_tags": "healthcare social media, hospital marketing, medical post design, health awareness, Facebook post, Bangla design, campaign design, graphic design, Photoshop, social media design",
+    "categories": "Graphic Design, Social Media, Advertising",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "",
+    "dribbble_tags": "",
+    "linkedin": "Two years of hospital content taught me that clear beats clever. A selection of awareness, doctor and service posts for Chattagram Metropolitan Hospital. #healthcaremarketing",
+    "instagram": "Care that people can trust. Hospital social media design. #socialmediadesign #instagramdesign #carouseldesign #graphicdesign #socialmediamarketing #contentdesign #brandcontent #postdesign #designinspiration #bangladeshidesigner #healthcaredesign",
+    "x": "Healthcare social media design for a hospital in Chattogram. [Behance link] #HealthcareMarketing",
+    "pinterest": "Hospital Social Media Post Design Ideas | Health awareness and doctor promotion posts by SH Bappy."
+   },
+   "figma": "Portfolio file, page _Behance Social (export), S05"
+  },
+  {
+   "n": 12,
+   "title": "Web and App Banner Design · Sliders, Pop-ups, Icons",
+   "type": "Banners",
+   "date": "2027-01-19",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "flickr"
+   ],
+   "behance_draft": "260361233",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "Web and App Banner Design · Sliders, Pop-ups, Icons",
+    "behance_description": "Web and app banner design: sliders, covers, pop-ups and icon sets for e-commerce and service brands, built for clear offers and strong hierarchy. Tools: Photoshop, Illustrator. shbappy.pro@gmail.com",
+    "behance_tags": "web banner, slider design, app banner, pop-up design, e-commerce banner, icon design, hero banner, ad design, Photoshop, graphic design",
+    "categories": "Graphic Design, Advertising, Web Design",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "",
+    "dribbble_tags": "",
+    "linkedin": "A banner has one second to earn a click. A collection of sliders, pop-ups and icons I designed for web and app. #bannerdesign",
+    "instagram": "Banners that earn the click. + #bannerdesign #webbanner #adsdesign #graphicdesign #ecommercedesign #photoshop",
+    "x": "Web and app banners, sliders and pop-ups. [Behance link] #BannerDesign",
+    "pinterest": "E-commerce Web Banner and Slider Design | Sale banners, pop-ups and app sliders by SH Bappy."
+   },
+   "figma": "Portfolio file, page _Behance Social (export), C04"
+  },
+  {
+   "n": 13,
+   "title": "Finsurance · Finance and Insurance Website UI Design",
+   "type": "Website",
+   "date": "2027-01-21",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "dribbble",
+    "flickr"
+   ],
+   "behance_draft": "260347353",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "Finsurance · Finance and Insurance Website UI Design",
+    "behance_description": "Finance and insurance website UI design for Finsurance, covering banking, investment and insurance. A calm, trustworthy blue system with a quote-first homepage and dedicated service pages. Tools: Figma. shbappy.pro@gmail.com",
+    "behance_tags": "fintech website, insurance website, banking UI, finance web design, landing page, UI/UX, corporate website, web design, Figma, lead generation",
+    "categories": "Web Design, UI/UX, Interaction Design",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "Finsurance · Insurance Website UI",
+    "dribbble_tags": "fintech, insurance, banking, web design, landing page",
+    "linkedin": "Money made human: the Finsurance site leads with a simple quote form, then explains banking, investment and insurance in plain layouts. #fintechdesign #webdesign",
+    "instagram": "Finsurance, a finance and insurance website. #uidesign #uxdesign #webdesign #ecommercedesign #shopifydesign #uiux #figma #casestudy #productdesign #designinspiration #fintech",
+    "x": "Insurance and banking website UI for Finsurance. [Behance link] #FintechDesign",
+    "pinterest": "Insurance and Finance Website Design · Finsurance | Blue fintech landing page UI by SH Bappy."
+   },
+   "figma": "Presentation file, FINSURANCE"
+  },
+  {
+   "n": 14,
+   "title": "Lubdok · E-commerce Social Media Post Design",
+   "type": "Social",
+   "date": "2027-01-24",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "flickr"
+   ],
+   "behance_draft": "260360671",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "Lubdok · E-commerce Social Media Post Design",
+    "behance_description": "E-commerce social media post design for Lubdok, an online marketplace in Bangladesh. Product launches, offers and scheduled campaign posts that keep the feed fresh every week. Tools: Photoshop, Figma. shbappy.pro@gmail.com",
+    "behance_tags": "e-commerce social media, product post design, offer post, Facebook ad, Instagram post, campaign design, Bangla design, marketplace, Photoshop, social media design",
+    "categories": "Graphic Design, Social Media, Advertising",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "",
+    "dribbble_tags": "",
+    "linkedin": "Offers and product drops, every week. A selection of social posts I lead at Lubdok. #ecommercemarketing",
+    "instagram": "Offers and product drops for Lubdok. #socialmediadesign #instagramdesign #carouseldesign #graphicdesign #socialmediamarketing #contentdesign #brandcontent #postdesign #designinspiration #bangladeshidesigner #ecommercemarketing",
+    "x": "E-commerce social posts for Lubdok. [Behance link] #SocialMediaDesign",
+    "pinterest": "E-commerce Product Post Design Ideas · Lubdok | Offer and product launch posts by SH Bappy."
+   },
+   "figma": "Portfolio file, page _Behance Social (export), S04"
+  },
+  {
+   "n": 15,
+   "title": "Print and Packaging Design · Flyers, Brochures",
+   "type": "Print",
+   "date": "2027-01-26",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "flickr"
+   ],
+   "behance_draft": "260361265",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "Print and Packaging Design · Flyers, Brochures",
+    "behance_description": "Print and packaging design for international and local clients: flyers, posters, brochures, menus and packaging, including the Alchemy brochure series. Tools: Illustrator, InDesign, Photoshop. shbappy.pro@gmail.com",
+    "behance_tags": "print design, flyer design, brochure design, packaging design, poster design, menu design, InDesign, Illustrator, graphic design, layout design",
+    "categories": "Print Design, Graphic Design, Packaging",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "",
+    "dribbble_tags": "",
+    "linkedin": "Design you can hold: flyers, brochures and packaging for clients at home and abroad. #printdesign",
+    "instagram": "Design you can hold. + Brand hashtag set + #flyerdesign #brochuredesign",
+    "x": "Print and packaging work: flyers, brochures, posters. [Behance link] #PrintDesign",
+    "pinterest": "Flyer and Brochure Design Inspiration | Print and packaging layouts by SH Bappy."
+   },
+   "figma": "Portfolio file, page _Behance Social (export), C05"
+  },
+  {
+   "n": 16,
+   "title": "Venera · Hemp Gummies E-commerce Website UI/UX",
+   "type": "Website",
+   "date": "2027-01-28",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "dribbble",
+    "flickr"
+   ],
+   "behance_draft": "260347395",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "Venera · Hemp Gummies E-commerce Website UI/UX",
+    "behance_description": "E-commerce website UI/UX for Venera, a hemp gummies brand. Bold green storefront with wholesale, education, lab results, blog and contact pages, built around transparency. Tools: Figma, Photoshop. shbappy.pro@gmail.com",
+    "behance_tags": "e-commerce website, wellness brand, CBD website, Shopify design, UI/UX, product page, wholesale page, web design, Figma, online store",
+    "categories": "Web Design, UI/UX, Interaction Design",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "Venera · Wellness E-commerce Website",
+    "dribbble_tags": "wellness, ecommerce, shopify, web design, ui",
+    "linkedin": "In a category full of questions, Venera leads with facts: lab results, education and wholesale one click away. #ecommercedesign",
+    "instagram": "Venera, natural flavour and clear facts. #uidesign #uxdesign #webdesign #ecommercedesign #shopifydesign #uiux #figma #casestudy #productdesign #designinspiration #wellnessbrand",
+    "x": "Wellness e-commerce website for Venera. [Behance link] #WebDesign",
+    "pinterest": "Wellness Gummies E-commerce Website Design · Venera | Green storefront UI by SH Bappy."
+   },
+   "figma": "Presentation file, VENERA"
+  },
+  {
+   "n": 17,
+   "title": "ForexPixel · Fintech Social Media Post Design",
+   "type": "Social",
+   "date": "2027-01-31",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "flickr"
+   ],
+   "behance_draft": "260360769",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "ForexPixel · Fintech Social Media Post Design",
+    "behance_description": "Fintech social media post design for ForexPixel: trading education, market updates and offers made clear and on-brand. Tools: Photoshop, Illustrator. shbappy.pro@gmail.com",
+    "behance_tags": "fintech social media, trading post design, forex marketing, Instagram post, financial education, ad design, social media design, graphic design, Photoshop, content design",
+    "categories": "Graphic Design, Social Media, Advertising",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "",
+    "dribbble_tags": "",
+    "linkedin": "Markets made easy to read: social posts for ForexPixel. #fintechmarketing",
+    "instagram": "Markets made easy to read. #socialmediadesign #instagramdesign #carouseldesign #graphicdesign #socialmediamarketing #contentdesign #brandcontent #postdesign #designinspiration #bangladeshidesigner #fintech",
+    "x": "Fintech social posts for ForexPixel. [Behance link] #FintechMarketing",
+    "pinterest": "Forex and Fintech Social Media Post Design | Trading education posts by SH Bappy."
+   },
+   "figma": "Portfolio file, page _Behance Social (export), S06"
+  },
+  {
+   "n": 18,
+   "title": "Instagram Story and Reel Design · MVPfy",
+   "type": "Stories",
+   "date": "2027-02-02",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "flickr"
+   ],
+   "behance_draft": "260361327",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "Instagram Story and Reel Design · MVPfy",
+    "behance_description": "Instagram story and reel frame design for MVPfy in light and dark series, 1080 × 1920, animated in CapCut and Filmora. Tools: Figma, CapCut, Filmora. shbappy.pro@gmail.com",
+    "behance_tags": "Instagram story design, reel design, story template, vertical video, motion design, social media design, CapCut, startup marketing, Figma, content design",
+    "categories": "Graphic Design, Social Media, Advertising",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "",
+    "dribbble_tags": "",
+    "linkedin": "Made for vertical screens: story and reel frames for MVPfy. #instagramstories",
+    "instagram": "Post as a reel scrolling through the frames. + #storydesign #reels #instagramstory #socialmediadesign #capcut #motiondesign",
+    "x": "Story and reel design for MVPfy. [Behance link] #StoryDesign",
+    "pinterest": "Instagram Story Template Design · Light and Dark | Vertical story frames by SH Bappy."
+   },
+   "figma": "Portfolio file, page _Behance Social (export), C06"
+  },
+  {
+   "n": 19,
+   "title": "Fully · Supplement E-commerce Website UI/UX",
+   "type": "Website",
+   "date": "2027-02-04",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "dribbble",
+    "flickr"
+   ],
+   "behance_draft": "260359643",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "Fully · Supplement E-commerce Website UI/UX",
+    "behance_description": "Supplement e-commerce website UI/UX for Fully Nutrition, a gummy supplement brand. Bright colour blocks, product pages and an about page with a friendly, energetic tone. Tools: Figma, Photoshop. shbappy.pro@gmail.com",
+    "behance_tags": "supplement website, e-commerce website, Shopify design, health brand, UI/UX, product page, web design, colourful website, Figma, online store",
+    "categories": "Web Design, UI/UX, Interaction Design",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "Fully · Supplement E-commerce Website",
+    "dribbble_tags": "supplements, ecommerce, shopify, web design, colorful",
+    "linkedin": "Supplements usually look clinical. Fully wanted a store that feels like a treat, so I went bold with orange and peach. #ecommercedesign",
+    "instagram": "Fully, good nutrition and great taste. #uidesign #uxdesign #webdesign #ecommercedesign #shopifydesign #uiux #figma #casestudy #productdesign #designinspiration #supplementbrand",
+    "x": "Colourful supplement store design for Fully. [Behance link] #WebDesign",
+    "pinterest": "Colourful Supplement Website Design · Fully | Orange e-commerce UI by SH Bappy."
+   },
+   "figma": "Presentation file, FULLY"
+  },
+  {
+   "n": 20,
+   "title": "Promotional Social Media Design · Freelance Clients",
+   "type": "Social",
+   "date": "2027-02-07",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "flickr"
+   ],
+   "behance_draft": "260360827",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "Promotional Social Media Design · Freelance Clients",
+    "behance_description": "Promotional social media design for freelance clients: sales, announcements, greetings and campaign creatives for local businesses, events and personal brands. Tools: Photoshop, Illustrator. shbappy.pro@gmail.com",
+    "behance_tags": "promotional design, social media ads, sale post, event poster, Facebook ad, Instagram post, campaign design, graphic design, Photoshop, freelance design",
+    "categories": "Graphic Design, Social Media, Advertising",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "",
+    "dribbble_tags": "",
+    "linkedin": "Many brands, one standard: promotional posts for freelance clients. #freelancedesigner",
+    "instagram": "Many brands, one standard. #socialmediadesign #instagramdesign #carouseldesign #graphicdesign #socialmediamarketing #contentdesign #brandcontent #postdesign #designinspiration #bangladeshidesigner #freelancedesigner",
+    "x": "Promotional social posts for freelance clients. [Behance link] #GraphicDesign",
+    "pinterest": "Sale and Promotional Social Media Post Design | Ad creatives by SH Bappy."
+   },
+   "figma": "Portfolio file, page _Behance Social (export), S07"
+  },
+  {
+   "n": 21,
+   "title": "Email Signature Templates · Freepik Stock Assets",
+   "type": "Assets",
+   "date": "2027-02-09",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "flickr"
+   ],
+   "behance_draft": "260361347",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "Email Signature Templates · Freepik Stock Assets",
+    "behance_description": "Email signature templates designed and published on Freepik as shbappy360, easy to edit for any business. Tools: Illustrator, Photoshop. shbappy.pro@gmail.com",
+    "behance_tags": "email signature, Freepik, stock template, corporate design, business template, HTML signature, graphic design, template design, Illustrator, branding",
+    "categories": "Graphic Design, Social Media, Advertising",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "",
+    "dribbble_tags": "",
+    "linkedin": "Templates people download: my email signature series on Freepik. #freepik #templates",
+    "instagram": "Email signature templates on Freepik. + #emailsignature #freepik #templatedesign #graphicdesign #corporatedesign",
+    "x": "Email signature templates on Freepik. [Behance link] #Freepik",
+    "pinterest": "Professional Email Signature Template Designs | Freepik templates by SH Bappy."
+   },
+   "figma": "Portfolio file, page _Behance Social (export), C07"
+  },
+  {
+   "n": 22,
+   "title": "Walton Plaza · Electronics Retail Social Media Ads",
+   "type": "Social",
+   "date": "2027-02-11",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "flickr"
+   ],
+   "behance_draft": "260360891",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "Walton Plaza · Electronics Retail Social Media Ads",
+    "behance_description": "Electronics retail social media ads for Walton Plaza: home appliance and power solution posts with clear offers and strong product focus. Tools: Photoshop. shbappy.pro@gmail.com",
+    "behance_tags": "retail social media, product ad design, electronics marketing, Facebook ad, Instagram post, offer post, home appliance, graphic design, Photoshop, social media design",
+    "categories": "Graphic Design, Social Media, Advertising",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "",
+    "dribbble_tags": "",
+    "linkedin": "Every product, its own stage: social ads for Walton Plaza. #retailmarketing",
+    "instagram": "Products that sell themselves. #socialmediadesign #instagramdesign #carouseldesign #graphicdesign #socialmediamarketing #contentdesign #brandcontent #postdesign #designinspiration #bangladeshidesigner #productdesign",
+    "x": "Retail product ads for Walton Plaza. [Behance link] #AdDesign",
+    "pinterest": "Electronics Product Ad Design Ideas · Walton Plaza | Retail social media posts by SH Bappy."
+   },
+   "figma": "Portfolio file, page _Behance Social (export), S08"
+  },
+  {
+   "n": 23,
+   "title": "Cine Cult · Movie Poster Social Media Design",
+   "type": "Social",
+   "date": "2027-02-14",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "flickr"
+   ],
+   "behance_draft": "260360909",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "Cine Cult · Movie Poster Social Media Design",
+    "behance_description": "Movie poster style social media design for Cine Cult, a film community page: character tributes, film features and discussion posts with a cinematic look. Tools: Photoshop. shbappy.pro@gmail.com",
+    "behance_tags": "movie poster, film poster design, social media design, cinematic design, photo manipulation, entertainment marketing, Instagram post, graphic design, Photoshop, poster design",
+    "categories": "Graphic Design, Social Media, Advertising",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "",
+    "dribbble_tags": "",
+    "linkedin": "Cinema, poster first: social posts for the Cine Cult film community. #posterdesign",
+    "instagram": "Frames worth sharing. + #posterdesign #movieposter #filmposter #cinematic #photoshop #graphicdesign",
+    "x": "Movie poster posts for Cine Cult. [Behance link] #PosterDesign",
+    "pinterest": "Movie Poster Social Media Design Ideas · Cine Cult | Cinematic posts by SH Bappy."
+   },
+   "figma": "Portfolio file, page _Behance Social (export), S09"
+  },
+  {
+   "n": 24,
+   "title": "Bhari Kotha · Typographic Quote Post Design",
+   "type": "Social",
+   "date": "2027-02-16",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "flickr"
+   ],
+   "behance_draft": "260360955",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "Bhari Kotha · Typographic Quote Post Design",
+    "behance_description": "Typographic quote post design for Bhari Kotha, Kamal Jaad’s thought series. A simple system that keeps every Bangla message bold and easy to read. Tools: Photoshop, Illustrator. shbappy.pro@gmail.com",
+    "behance_tags": "typography, quote design, Bangla typography, personal branding, social media design, Instagram post, LinkedIn post, graphic design, content design, branding",
+    "categories": "Graphic Design, Social Media, Advertising",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "",
+    "dribbble_tags": "",
+    "linkedin": "Big words, simple design: a typographic system for Kamal Jaad’s Bhari Kotha series. #personalbranding #typography",
+    "instagram": "Typography that speaks. + #typography #banglatypography #quotedesign #personalbranding #graphicdesign",
+    "x": "Typographic quote posts for Bhari Kotha. [Behance link] #Typography",
+    "pinterest": "Bangla Typographic Quote Post Design | Personal brand posts by SH Bappy."
+   },
+   "figma": "Portfolio file, page _Behance Social (export), S10"
+  },
+  {
+   "n": 25,
+   "title": "Dopamine Disk · Pop Culture Social Media Design",
+   "type": "Social",
+   "date": "2027-02-18",
+   "time": "20:30",
+   "where": [
+    "behance",
+    "flickr"
+   ],
+   "behance_draft": "260360975",
+   "status": "scheduled",
+   "links": {},
+   "social": {},
+   "reminded": "",
+   "copy": {
+    "behance_title": "Dopamine Disk · Pop Culture Social Media Design",
+    "behance_description": "Pop culture social media design for Dopamine Disk: feature and story posts with a playful, collectible feel. Tools: Photoshop. shbappy.pro@gmail.com",
+    "behance_tags": "pop culture design, social media design, editorial post, Instagram post, entertainment media, collage design, graphic design, Photoshop, content design, poster design",
+    "categories": "Graphic Design, Social Media, Advertising",
+    "tools": "Figma, Adobe Photoshop, Adobe Illustrator",
+    "dribbble_title": "",
+    "dribbble_tags": "",
+    "linkedin": "Pop culture, served fresh: feature posts for Dopamine Disk. #socialmediadesign",
+    "instagram": "Stories with a collectible feel. #socialmediadesign #instagramdesign #carouseldesign #graphicdesign #socialmediamarketing #contentdesign #brandcontent #postdesign #designinspiration #bangladeshidesigner #popculture",
+    "x": "Pop culture posts for Dopamine Disk. [Behance link] #GraphicDesign",
+    "pinterest": "Pop Culture Social Media Post Design · Dopamine Disk | Editorial posts by SH Bappy."
+   },
+   "figma": "Portfolio file, page _Behance Social (export), S11"
+  }
+ ],
+ "figma_files": {
+  "Presentation file": "https://www.figma.com/design/HVTJLdQR2zJGWjrokNmbSz",
+  "Portfolio file": "https://www.figma.com/design/PVJBstSUUY1V3BR70jbwAV"
+ }
+}

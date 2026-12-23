@@ -45,6 +45,14 @@
    - `NOTIFY_GH_TOKEN`: ধাপ ৪-এর token
 4. **Actions → Notify updates → Run workflow** চাপুন। "Notifications are on" এলে কাজ শেষ।
 
+## পোর্টফোলিও লঞ্চ (Behance, Dribbble, সোশ্যাল)
+- ক্যালেন্ডার থাকে `docs/portfolio/plan.json`-এ। অ্যাপের হোমে **পোর্টফোলিও লঞ্চ** কার্ড চাপলে সব প্রজেক্ট দেখা যায়: তারিখ-সময় বদলানো, সব একসাথে রিশিডিউল, স্থগিত রাখা আর **Published** চাপা।
+- `.github/workflows/portfolio.yml` প্রতি ঘণ্টায় চলে (`src/portfolio.py`):
+  - কোনো প্রজেক্টের সময় (ঢাকা) এলে Telegram-এ Behance draft লিংক আর title, tags, description পাঠায়। Behance আর Dribbble-এর পোস্ট করার API নেই, তাই publish আপনি নিজে চাপেন। না হলে দিনে একবার আবার মনে করায়।
+  - Published চাপার পর LinkedIn পোস্টটা Behance লিংক আর cover ছবিসহ autopost repo-র `queue/`-এ দেয়। পরের স্লটে LinkedIn-এ যায়, আর চালু থাকলে Facebook Page/Instagram-এ।
+- লাগে Notify-এর একই ৩টা secret। autopost repo-র নাম আলাদা হলে variable `AUTOPOST_REPO` দিন।
+- X আর Pinterest-এর লেখা প্ল্যানে রাখা আছে, অ্যাকাউন্ট কানেক্ট হলে যোগ হবে।
+
 ## টাস্ক শিট (ঐচ্ছিক)
 1. শিট খুলুন → Extensions → Apps Script।
 2. `sheet-bridge/Code.gs` পেস্ট করুন। `SECRET` লাইনে নিজের পাসওয়ার্ড বসিয়ে সেভ করুন।

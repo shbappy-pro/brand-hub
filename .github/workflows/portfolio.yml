@@ -1,0 +1,34 @@
+name: Portfolio launch
+
+on:
+  schedule:
+    - cron: "7 * * * *"   # every hour; reminders go out when a project's Dhaka time has passed
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "app = only queue social posts (no reminder)"
+        required: false
+        default: "manual"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: Reminders and social queue
+        env:
+          NOTIFY_GH_TOKEN: ${{ secrets.NOTIFY_GH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          AUTOPOST_REPO: ${{ vars.AUTOPOST_REPO }}
+          REASON: ${{ github.event_name == 'schedule' && 'schedule' || inputs.reason }}
+        run: python src/portfolio.py

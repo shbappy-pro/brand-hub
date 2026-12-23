@@ -19,6 +19,7 @@ import requests
 
 API = "https://api.github.com"
 SELF_NAME = "Notify updates"
+QUIET_WHEN_OK = {"portfolio launch"}  # hourly helper: it sends its own messages, so only failures are announced
 ICON = {"success": "✅", "failure": "❌", "cancelled": "⏹", "timed_out": "⏱", "skipped": "⏭",
         "action_required": "⚠️", "startup_failure": "❌", "neutral": "ℹ️"}
 
@@ -121,7 +122,8 @@ def main():
             seen.add(rid)
             if first_run or (run.get("name") or "").lower() in skip:
                 continue
-            if only_fail and run.get("conclusion") in ("success", "skipped"):
+            quiet = (run.get("name") or "").lower() in QUIET_WHEN_OK
+            if (only_fail or quiet) and run.get("conclusion") in ("success", "skipped"):
                 continue
             if telegram(bot, chat, message(repo["name"], run)):
                 sent += 1
