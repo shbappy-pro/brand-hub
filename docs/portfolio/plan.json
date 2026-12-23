@@ -33,7 +33,12 @@
     "behance": "https://www.behance.net/gallery/260347315/City-Dogs-E-commerce-Website-UIUX-Case-Study",
     "dribbble": "https://dribbble.com/shots/28003567-City-Dogs-Pet-Store-E-commerce-Website"
    },
-   "social": {},
+   "social": {
+    "linkedin": "posted",
+    "posted_on": "2026-12-23",
+    "facebook": true,
+    "instagram": false
+   },
    "reminded": "",
    "copy": {
     "behance_title": "City Dogs · E-commerce Website UI/UX Case Study",
