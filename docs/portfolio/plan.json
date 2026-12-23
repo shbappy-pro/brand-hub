@@ -49,7 +49,8 @@
     "pinterest": "Pet Store E-commerce Website Design · City Dogs UI/UX | Playful online store design for dog accessories: homepage, product page, cart and mobile UI. Website design inspiration by SH Bappy."
    },
    "published": "2026-12-23",
-   "figma": "Presentation file, CITYDOGS"
+   "figma": "Presentation file, CITYDOGS",
+   "behance_ready": true
   },
   {
    "n": 2,
@@ -62,8 +63,10 @@
     "flickr"
    ],
    "behance_draft": "260360513",
-   "status": "scheduled",
-   "links": {},
+   "status": "published",
+   "links": {
+    "behance": "https://www.behance.net/gallery/260360513/MVPfy-Startup-Social-Media-Carousel-Design"
+   },
    "social": {},
    "reminded": "",
    "copy": {
@@ -79,7 +82,9 @@
     "x": "Designing a carousel system for a startup studio: 18 posts for MVPfy, one visual language. [Behance link] #SocialMediaDesign",
     "pinterest": "Startup Instagram Carousel Design Ideas · MVPfy | Black and white educational carousel templates for startups and SaaS brands. Social media design by SH Bappy."
    },
-   "figma": "Portfolio file, page _Behance Social (export), S01"
+   "figma": "Portfolio file, page _Behance Social (export), S01",
+   "published": "2026-12-23",
+   "behance_ready": true
   },
   {
    "n": 3,
@@ -109,7 +114,8 @@
     "x": "Brand identity and brand book for The ETC, a media agency in Chattogram, with two sub-brands. [Behance link] #Branding #LogoDesign",
     "pinterest": "Media Agency Brand Identity and Brand Guidelines | Logo system, brand book pages and stationery mockups. Branding inspiration by SH Bappy."
    },
-   "figma": "Portfolio file, page _Behance Social (export), C01"
+   "figma": "Portfolio file, page _Behance Social (export), C01",
+   "behance_ready": true
   },
   {
    "n": 4,
@@ -140,7 +146,9 @@
     "x": "Shopify storefront for Kimbo coffee: bundles, subscriptions, product comparison. [Behance link] #ShopifyDesign #UIDesign",
     "pinterest": "Coffee Shopify Store Website Design · Kimbo | Red espresso e-commerce website with product, bundle and subscription pages. Shopify design inspiration by SH Bappy."
    },
-   "figma": "Presentation file, KIMBO"
+   "figma": "Presentation file, KIMBO",
+   "dribbble_draft": "28005243",
+   "behance_ready": true
   },
   {
    "n": 5,
@@ -170,7 +178,8 @@
     "x": "Agency social media design for The ETC, Chattogram. 18 posts, one identity. [Behance link] #GraphicDesign",
     "pinterest": "Media Agency Social Media Post Design | Bangla and English agency posts, campaigns and event creatives by SH Bappy."
    },
-   "figma": "Portfolio file, page _Behance Social (export), S03"
+   "figma": "Portfolio file, page _Behance Social (export), S03",
+   "behance_ready": true
   },
   {
    "n": 6,
@@ -200,7 +209,8 @@
     "x": "7 mobile apps, 150+ screens: grocery, health, pharmacy, fintech and a game. [Behance link] #AppDesign #UIUX",
     "pinterest": "Grocery and Health App UI Design Inspiration | Mobile app screens for e-commerce, pharmacy and fintech by SH Bappy."
    },
-   "figma": "Portfolio file, page _Behance Social (export), C03"
+   "figma": "Portfolio file, page _Behance Social (export), C03",
+   "behance_ready": true
   },
   {
    "n": 7,
@@ -231,7 +241,9 @@
     "x": "E-commerce website for Hexitt glassware, desktop and mobile. [Behance link] #WebDesign",
     "pinterest": "Glassware E-commerce Website Design · Hexitt | Minimal home decor online store UI by SH Bappy."
    },
-   "figma": "Presentation file, HEXITT"
+   "figma": "Presentation file, HEXITT",
+   "dribbble_draft": "28005249",
+   "behance_ready": true
   },
   {
    "n": 8,
@@ -261,7 +273,8 @@
     "x": "Social media system for Noundesign: carousels, square posts, LinkedIn banners. [Behance link] #SocialMediaDesign",
     "pinterest": "Agency LinkedIn Banner and Carousel Design | Dark blue B2B social media templates by SH Bappy."
    },
-   "figma": "Portfolio file, page _Behance Social (export), S02"
+   "figma": "Portfolio file, page _Behance Social (export), S02",
+   "behance_ready": true
   },
   {
    "n": 9,
@@ -291,7 +304,8 @@
     "x": "100+ website screens for Shopify, WordPress and Wix in one project. [Behance link] #WebDesign",
     "pinterest": "Shopify, WordPress and Wix Website Template Designs | Landing pages, hero sections and newsletters by SH Bappy."
    },
-   "figma": "Portfolio file, page _Behance Social (export), C02"
+   "figma": "Portfolio file, page _Behance Social (export), C02",
+   "behance_ready": true
   },
   {
    "n": 10,
@@ -322,7 +336,9 @@
     "x": "Skincare Shopify store design for Fabel. [Behance link] #ShopifyDesign",
     "pinterest": "Skincare Shopify Website Design · Fabel | Beauty and wellness e-commerce UI by SH Bappy."
    },
-   "figma": "Presentation file, FABEL"
+   "figma": "Presentation file, FABEL",
+   "dribbble_draft": "28005256",
+   "behance_ready": true
   },
   {
    "n": 11,
@@ -352,7 +368,8 @@
     "x": "Healthcare social media design for a hospital in Chattogram. [Behance link] #HealthcareMarketing",
     "pinterest": "Hospital Social Media Post Design Ideas | Health awareness and doctor promotion posts by SH Bappy."
    },
-   "figma": "Portfolio file, page _Behance Social (export), S05"
+   "figma": "Portfolio file, page _Behance Social (export), S05",
+   "behance_ready": true
   },
   {
    "n": 12,
@@ -382,7 +399,8 @@
     "x": "Web and app banners, sliders and pop-ups. [Behance link] #BannerDesign",
     "pinterest": "E-commerce Web Banner and Slider Design | Sale banners, pop-ups and app sliders by SH Bappy."
    },
-   "figma": "Portfolio file, page _Behance Social (export), C04"
+   "figma": "Portfolio file, page _Behance Social (export), C04",
+   "behance_ready": true
   },
   {
    "n": 13,
@@ -413,7 +431,9 @@
     "x": "Insurance and banking website UI for Finsurance. [Behance link] #FintechDesign",
     "pinterest": "Insurance and Finance Website Design · Finsurance | Blue fintech landing page UI by SH Bappy."
    },
-   "figma": "Presentation file, FINSURANCE"
+   "figma": "Presentation file, FINSURANCE",
+   "dribbble_draft": "28005261",
+   "behance_ready": true
   },
   {
    "n": 14,
@@ -443,7 +463,8 @@
     "x": "E-commerce social posts for Lubdok. [Behance link] #SocialMediaDesign",
     "pinterest": "E-commerce Product Post Design Ideas · Lubdok | Offer and product launch posts by SH Bappy."
    },
-   "figma": "Portfolio file, page _Behance Social (export), S04"
+   "figma": "Portfolio file, page _Behance Social (export), S04",
+   "behance_ready": true
   },
   {
    "n": 15,
@@ -473,7 +494,8 @@
     "x": "Print and packaging work: flyers, brochures, posters. [Behance link] #PrintDesign",
     "pinterest": "Flyer and Brochure Design Inspiration | Print and packaging layouts by SH Bappy."
    },
-   "figma": "Portfolio file, page _Behance Social (export), C05"
+   "figma": "Portfolio file, page _Behance Social (export), C05",
+   "behance_ready": true
   },
   {
    "n": 16,
@@ -504,7 +526,9 @@
     "x": "Wellness e-commerce website for Venera. [Behance link] #WebDesign",
     "pinterest": "Wellness Gummies E-commerce Website Design · Venera | Green storefront UI by SH Bappy."
    },
-   "figma": "Presentation file, VENERA"
+   "figma": "Presentation file, VENERA",
+   "dribbble_draft": "28005269",
+   "behance_ready": true
   },
   {
    "n": 17,
@@ -534,7 +558,8 @@
     "x": "Fintech social posts for ForexPixel. [Behance link] #FintechMarketing",
     "pinterest": "Forex and Fintech Social Media Post Design | Trading education posts by SH Bappy."
    },
-   "figma": "Portfolio file, page _Behance Social (export), S06"
+   "figma": "Portfolio file, page _Behance Social (export), S06",
+   "behance_ready": true
   },
   {
    "n": 18,
@@ -564,7 +589,8 @@
     "x": "Story and reel design for MVPfy. [Behance link] #StoryDesign",
     "pinterest": "Instagram Story Template Design · Light and Dark | Vertical story frames by SH Bappy."
    },
-   "figma": "Portfolio file, page _Behance Social (export), C06"
+   "figma": "Portfolio file, page _Behance Social (export), C06",
+   "behance_ready": true
   },
   {
    "n": 19,
@@ -595,7 +621,9 @@
     "x": "Colourful supplement store design for Fully. [Behance link] #WebDesign",
     "pinterest": "Colourful Supplement Website Design · Fully | Orange e-commerce UI by SH Bappy."
    },
-   "figma": "Presentation file, FULLY"
+   "figma": "Presentation file, FULLY",
+   "dribbble_draft": "28005271",
+   "behance_ready": true
   },
   {
    "n": 20,
@@ -625,7 +653,8 @@
     "x": "Promotional social posts for freelance clients. [Behance link] #GraphicDesign",
     "pinterest": "Sale and Promotional Social Media Post Design | Ad creatives by SH Bappy."
    },
-   "figma": "Portfolio file, page _Behance Social (export), S07"
+   "figma": "Portfolio file, page _Behance Social (export), S07",
+   "behance_ready": true
   },
   {
    "n": 21,
@@ -655,7 +684,8 @@
     "x": "Email signature templates on Freepik. [Behance link] #Freepik",
     "pinterest": "Professional Email Signature Template Designs | Freepik templates by SH Bappy."
    },
-   "figma": "Portfolio file, page _Behance Social (export), C07"
+   "figma": "Portfolio file, page _Behance Social (export), C07",
+   "behance_ready": true
   },
   {
    "n": 22,
@@ -685,7 +715,8 @@
     "x": "Retail product ads for Walton Plaza. [Behance link] #AdDesign",
     "pinterest": "Electronics Product Ad Design Ideas · Walton Plaza | Retail social media posts by SH Bappy."
    },
-   "figma": "Portfolio file, page _Behance Social (export), S08"
+   "figma": "Portfolio file, page _Behance Social (export), S08",
+   "behance_ready": true
   },
   {
    "n": 23,
@@ -715,7 +746,8 @@
     "x": "Movie poster posts for Cine Cult. [Behance link] #PosterDesign",
     "pinterest": "Movie Poster Social Media Design Ideas · Cine Cult | Cinematic posts by SH Bappy."
    },
-   "figma": "Portfolio file, page _Behance Social (export), S09"
+   "figma": "Portfolio file, page _Behance Social (export), S09",
+   "behance_ready": true
   },
   {
    "n": 24,
@@ -745,7 +777,8 @@
     "x": "Typographic quote posts for Bhari Kotha. [Behance link] #Typography",
     "pinterest": "Bangla Typographic Quote Post Design | Personal brand posts by SH Bappy."
    },
-   "figma": "Portfolio file, page _Behance Social (export), S10"
+   "figma": "Portfolio file, page _Behance Social (export), S10",
+   "behance_ready": true
   },
   {
    "n": 25,
@@ -775,7 +808,8 @@
     "x": "Pop culture posts for Dopamine Disk. [Behance link] #GraphicDesign",
     "pinterest": "Pop Culture Social Media Post Design · Dopamine Disk | Editorial posts by SH Bappy."
    },
-   "figma": "Portfolio file, page _Behance Social (export), S11"
+   "figma": "Portfolio file, page _Behance Social (export), S11",
+   "behance_ready": true
   }
  ],
  "figma_files": {
