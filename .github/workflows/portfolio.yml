@@ -11,7 +11,8 @@ on:
         default: "manual"
 
 permissions:
-  contents: read
+  contents: write
+  issues: write
 
 concurrency:
   group: portfolio
@@ -26,7 +27,7 @@ jobs:
       - run: pip install -q requests
       - name: Reminders and social queue
         env:
-          NOTIFY_GH_TOKEN: ${{ secrets.NOTIFY_GH_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           AUTOPOST_REPO: ${{ vars.AUTOPOST_REPO }}

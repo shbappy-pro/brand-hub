@@ -48,9 +48,9 @@
 ## পোর্টফোলিও লঞ্চ (Behance, Dribbble, সোশ্যাল)
 - ক্যালেন্ডার থাকে `docs/portfolio/plan.json`-এ। অ্যাপের হোমে **পোর্টফোলিও লঞ্চ** কার্ড চাপলে সব প্রজেক্ট দেখা যায়: তারিখ-সময় বদলানো, সব একসাথে রিশিডিউল, স্থগিত রাখা আর **Published** চাপা।
 - `.github/workflows/portfolio.yml` প্রতি ঘণ্টায় চলে (`src/portfolio.py`):
-  - কোনো প্রজেক্টের সময় (ঢাকা) এলে Telegram-এ Behance draft লিংক আর title, tags, description পাঠায়। Behance আর Dribbble-এর পোস্ট করার API নেই, তাই publish আপনি নিজে চাপেন। না হলে দিনে একবার আবার মনে করায়।
-  - Published চাপার পর LinkedIn পোস্টটা Behance লিংক আর cover ছবিসহ autopost repo-র `queue/`-এ দেয়। পরের স্লটে LinkedIn-এ যায়, আর চালু থাকলে Facebook Page/Instagram-এ।
-- লাগে Notify-এর একই ৩টা secret। autopost repo-র নাম আলাদা হলে variable `AUTOPOST_REPO` দিন।
+  - কোনো প্রজেক্টের সময় (ঢাকা) এলে Behance draft লিংক আর title, tags, description পাঠায়: Telegram সেটআপ থাকলে Telegram-এ, না থাকলে এই repo-তে একটা GitHub issue খোলে (GitHub ইমেইল করে, অ্যাপের হোমেও দেখায়)। Behance আর Dribbble-এর পোস্ট করার API নেই, তাই publish আপনি নিজে চাপেন। না হলে দিনে একবার আবার মনে করায়।
+  - Published চাপার পর `linkedin-autopost` নিজেই এই প্ল্যান পড়ে, পরের LinkedIn স্লটে Behance লিংক আর cover ছবিসহ পোস্ট করে, আর চালু থাকলে Facebook Page/Instagram-এ। পোস্ট হলে অ্যাপে "posted" দেখায়।
+- কোনো personal token লাগে না, workflow-এর নিজের GITHUB_TOKEN দিয়েই চলে। autopost repo-র নাম আলাদা হলে variable `AUTOPOST_REPO` দিন।
 - X আর Pinterest-এর লেখা প্ল্যানে রাখা আছে, অ্যাকাউন্ট কানেক্ট হলে যোগ হবে।
 
 ## টাস্ক শিট (ঐচ্ছিক)

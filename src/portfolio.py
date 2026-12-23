@@ -10,14 +10,18 @@ It reads docs/portfolio/plan.json and does two jobs:
    posting API, so this last click stays with you. A project that is still
    not published gets one reminder a day.
 
-2. Social. When you mark a project published in the app (with its Behance
-   link), it puts the LinkedIn post into your autopost repo's queue/ folder,
-   with the Behance cover as the image. Your daily autopost then publishes it
-   at its next slot and shares it to the Facebook Page / Instagram you turned
-   on. When it has gone out, the project shows "posted".
+   Without Telegram set up, the reminder is a GitHub issue in this repo
+   (GitHub emails it to you and the app shows it on Home); it closes itself
+   once the project is marked published.
 
-Secrets: NOTIFY_GH_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (same as Notify).
-Variable (optional): AUTOPOST_REPO = owner/repo of the autopost (default
+2. Social. Your autopost repo reads this public plan by itself: at its next
+   LinkedIn slot it posts each newly published project with the Behance cover
+   and shares it to the Facebook Page / Instagram you turned on. This job only
+   reads the autopost history and marks the project "posted".
+
+Needs no personal token: it uses the workflow's own GITHUB_TOKEN.
+Optional secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (same as Notify).
+Optional variable: AUTOPOST_REPO = owner/repo of the autopost (default
 <owner>/linkedin-autopost).
 """
 import base64
@@ -37,7 +41,7 @@ DHAKA = dt.timezone(dt.timedelta(hours=6))
 
 def gh(method, path, **kw):
     r = requests.request(method, f"{API}{path}", headers={
-        "Authorization": f"Bearer {os.environ['NOTIFY_GH_TOKEN'].strip()}",
+        "Authorization": f"Bearer {os.environ['GITHUB_TOKEN'].strip()}",
         "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}, timeout=40, **kw)
     return r
 
@@ -56,15 +60,12 @@ def put(repo, path, data: bytes, message, sha=None):
     return gh("PUT", f"/repos/{repo}/contents/{path}", json=body)
 
 
-def exists(repo, path):
-    return gh("GET", f"/repos/{repo}/contents/{path}").status_code == 200
 
 
 def telegram(text):
     bot, chat = os.getenv("TELEGRAM_BOT_TOKEN", "").strip(), os.getenv("TELEGRAM_CHAT_ID", "").strip()
     if not bot or not chat:
-        print("::warning::Telegram secrets missing, reminder printed only.\n" + text)
-        return False
+        return None  # not set up: caller falls back to a GitHub issue
     r = requests.post(f"https://api.telegram.org/bot{bot}/sendMessage", json={
         "chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True}, timeout=30)
     if not r.ok:
@@ -75,8 +76,6 @@ def telegram(text):
 e = lambda s: html.escape(str(s or ""), quote=False)
 
 
-def slug(s):
-    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40]
 
 
 def app_url(repo):
@@ -108,29 +107,8 @@ def reminder_text(it, plan, repo, overdue_days):
     return "\n".join(lines)
 
 
-def linkedin_text(it):
-    text = it["copy"]["linkedin"].strip()
-    url = it["links"]["behance"]
-    new, n = re.subn(r"[^.!?]*\bin the comments\.", f" Full case study: {url}", text)
-    if not n:
-        new = re.sub(r"(\s#)", f"\n\nFull case study: {url}\\1", text, count=1) if "#" in text else f"{text}\n\nFull case study: {url}"
-    return re.sub(r"  +", " ", new).strip()
 
 
-def behance_cover(url):
-    """The Behance project's own share image (og:image), so the post shows the cover."""
-    try:
-        r = requests.get(url, timeout=30, headers={"User-Agent": "Mozilla/5.0 (compatible; BrandHub/1.0)"})
-        m = re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"', r.text) or \
-            re.search(r'<meta[^>]+content="([^"]+)"[^>]+property="og:image"', r.text)
-        if not m:
-            return None
-        img = requests.get(html.unescape(m.group(1)), timeout=40)
-        if img.ok and img.headers.get("content-type", "").startswith("image/") and len(img.content) > 5000:
-            return img.content
-    except requests.RequestException as ex:
-        print(f"::warning::Could not get Behance cover: {ex}")
-    return None
 
 
 def main():
@@ -143,33 +121,27 @@ def main():
     changes = {}  # n -> dict of top-level fields to set
     notes = []
 
-    # 1) social: queue LinkedIn posts for newly published projects, track what went out
+    # 1) social: the autopost posts published projects itself; here we only read its history
+    try:
+        hist = requests.get(f"https://raw.githubusercontent.com/{auto}/main/data/history.json", timeout=30).json()
+    except Exception:  # noqa: BLE001
+        hist = []
+    posted = {h.get("topic", "").split(" ")[0]: h for h in hist if h.get("pillar") == "portfolio"}
     for it in plan["items"]:
+        h = posted.get(f"pf-{it['n']:02d}")
         soc = dict(it.get("social") or {})
-        li = soc.get("linkedin")
-        if it.get("status") != "published" or not (it.get("links") or {}).get("behance"):
-            continue
-        if li == "queued" and soc.get("file"):
-            if exists(auto, f"data/posted_queue/{soc['file']}"):
-                soc["linkedin"] = "posted"
-                soc["posted_on"] = today
-                changes.setdefault(it["n"], {})["social"] = soc
-                notes.append(f"#{it['n']} LinkedIn পোস্ট হয়ে গেছে")
-            continue
-        if li or not it["copy"].get("linkedin"):
-            continue
-        name = f"pf-{it['n']:02d}-{slug(it['title'].split('·')[0])}"
-        r = put(auto, f"queue/{name}.txt", linkedin_text(it).encode("utf-8"), f"portfolio: queue post #{it['n']}")
-        if r.status_code >= 300:
-            print(f"::error::Could not write to {auto}/queue ({r.status_code}): {r.text[:300]}")
-            continue
-        img = behance_cover(it["links"]["behance"])
-        if img:
-            put(auto, f"queue/{name}.jpg", img, f"portfolio: cover for #{it['n']}")
-        soc.update(linkedin="queued", file=f"{name}.txt", queued_on=today, image=bool(img))
-        changes.setdefault(it["n"], {})["social"] = soc
-        notes.append(f"✅ #{it['n']} {e(it['title'])}: LinkedIn পোস্ট queue-তে গেছে{' (cover ছবিসহ)' if img else ''}। "
-                     "পরের autopost স্লটে যাবে, সাথে আপনার চালু করা Facebook/Instagram-এ।")
+        if h and soc.get("linkedin") != "posted":
+            soc.update(linkedin="posted", posted_on=h.get("date", today), facebook=bool(h.get("facebook_id")), instagram=bool(h.get("instagram_id")))
+            changes.setdefault(it["n"], {})["social"] = soc
+            notes.append(f"✅ #{it['n']} {e(it['title'])}: LinkedIn-এ পোস্ট হয়ে গেছে"
+                         f"{' + Facebook' if h.get('facebook_id') else ''}{' + Instagram' if h.get('instagram_id') else ''}।")
+
+    # close reminder issues of projects that are no longer waiting
+    for it in plan["items"]:
+        iss = it.get("issue")
+        if iss and it.get("status") != "scheduled":
+            gh("PATCH", f"/repos/{repo}/issues/{iss}", json={"state": "closed", "state_reason": "completed"})
+            changes.setdefault(it["n"], {})["issue"] = None
 
     # 2) reminder: the earliest project whose time has come and is not published yet
     if reason != "app":
@@ -187,11 +159,25 @@ def main():
         if due:
             it = due[0]
             late = (now.date() - dt.date.fromisoformat(it["date"])).days
-            if telegram(reminder_text(it, plan, repo, late)):
+            text = reminder_text(it, plan, repo, late)
+            sent = telegram(text)
+            if sent is None:  # no Telegram: a GitHub issue (you get an email + it shows on the app's Home)
+                body = re.sub(r"</?(b|code)>", lambda m: "`" if "code" in m.group(0) else "**", text)
+                body = html.unescape(body) + f"\n\n@{repo.split('/')[0]}"
+                if it.get("issue"):
+                    r = gh("POST", f"/repos/{repo}/issues/{it['issue']}/comments", json={"body": body})
+                else:
+                    r = gh("POST", f"/repos/{repo}/issues", json={"title": f"Publish #{it['n']}: {it['title']}", "body": body, "labels": []})
+                    if r.status_code < 300:
+                        changes.setdefault(it["n"], {})["issue"] = r.json()["number"]
+                sent = r.status_code < 300
+                if not sent:
+                    print(f"::error::Could not open reminder issue ({r.status_code}): {r.text[:300]}")
+            if sent:
                 changes.setdefault(it["n"], {})["reminded"] = today
 
     if notes:
-        telegram("\n".join(notes))
+        telegram("\n".join(notes))  # (if Telegram is not set up, the app shows the status)
     if not changes:
         print("Nothing to do.")
         return 0

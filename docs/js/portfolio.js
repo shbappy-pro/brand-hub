@@ -2,7 +2,7 @@
    Data: docs/portfolio/plan.json in this app's repo. Everything you change here is saved there.
    The "Portfolio launch" workflow (src/portfolio.py) reads it every hour: it sends the Telegram
    reminder with ready-to-copy text when a project's time comes, and after you mark a project
-   published it queues the LinkedIn post in your autopost repo. */
+   published your autopost repo posts it on LinkedIn by itself. */
 const PF_FILE = `${APP_DIR}/portfolio/plan.json`;
 const PF_WF = "portfolio.yml";
 const L = (en, bn) => (S.lang === "bn" ? bn : en);
@@ -126,8 +126,9 @@ function pfCopyRow(label, text, mono) {
 function pfOpen(n) {
   const it = pfItem(S.pf, n); if (!it) return;
   const c = it.copy || {}, soc = it.social || {}, links = it.links || {}, web = (it.where || []).includes("dribbble");
-  const liState = { queued: L("in queue, goes at the next autopost slot", "queue-তে আছে, পরের autopost স্লটে যাবে"), posted: L("posted ✅", "পোস্ট হয়েছে ✅") }[soc.linkedin]
-    || (it.status === "published" ? L("being queued…", "queue-তে যাচ্ছে…") : L("after you mark it published", "Published চাপার পর"));
+  const liState = soc.linkedin === "posted" ? L(`posted ✅ ${soc.posted_on ? pfDay(soc.posted_on) : ""}`, `পোস্ট হয়েছে ✅ ${soc.posted_on ? pfDay(soc.posted_on) : ""}`)
+    : it.status === "published" ? L("goes out at the next LinkedIn autopost slot, with the Behance cover", "পরের LinkedIn autopost স্লটে Behance cover সহ যাবে")
+    : L("after you mark it published", "Published চাপার পর");
   openSheet(`#${it.n} · ${it.title.split("·")[0].trim()}`, `
     <div class="row" style="margin-bottom:10px">${pfStatus(it)}<div class="sp"></div>${pfWhere(it)}</div>
     <b style="display:block;margin-bottom:12px">${esc(it.title)}</b>
@@ -155,15 +156,15 @@ function pfOpen(n) {
       <label class="f" for="pfB">${L("Behance project link", "Behance প্রজেক্ট লিংক")}</label><input type="url" id="pfB" placeholder="https://www.behance.net/gallery/…" value="${esc(links.behance || "")}">
       ${web ? `<label class="f" for="pfDr">${L("Dribbble shot link (optional)", "Dribbble শট লিংক (ঐচ্ছিক)")}</label><input type="url" id="pfDr" placeholder="https://dribbble.com/shots/…" value="${esc(links.dribbble || "")}">` : ""}
       <label class="f" for="pfF">${L("Flickr album link (optional)", "Flickr অ্যালবাম লিংক (ঐচ্ছিক)")}</label><input type="url" id="pfF" placeholder="https://www.flickr.com/…" value="${esc(links.flickr || "")}">
-      <button class="btn pri" id="pfPub" style="margin-top:12px">${L("Mark published and queue posts", "Published করুন, পোস্ট queue-তে দিন")}</button>
+      <button class="btn pri" id="pfPub" style="margin-top:12px">${L("Mark published", "Published করুন")}</button>
     </div>` : ""}
 
     <div class="card" style="margin:0 0 12px">
       <h4 style="margin:0 0 8px">📣 ${L("Social posts", "সোশ্যাল পোস্ট")}</h4>
       <div class="muted" style="margin-bottom:8px">LinkedIn + Facebook/Instagram: ${esc(liState)}</div>
       <label class="f" for="pfLi" style="margin-top:0">${L("LinkedIn post (the Behance link is added automatically)", "LinkedIn পোস্ট (Behance লিংক নিজে যোগ হবে)")}</label>
-      <textarea id="pfLi" rows="5" ${soc.linkedin ? "disabled" : ""}>${esc(c.linkedin || "")}</textarea>
-      ${soc.linkedin ? "" : `<button class="btn sec small" id="pfLiSave" style="margin-top:8px">${L("Save text", "লেখা সেভ করুন")}</button>`}
+      <textarea id="pfLi" rows="5" ${soc.linkedin === "posted" ? "disabled" : ""}>${esc(c.linkedin || "")}</textarea>
+      ${soc.linkedin === "posted" ? "" : `<button class="btn sec small" id="pfLiSave" style="margin-top:8px">${L("Save text", "লেখা সেভ করুন")}</button>`}
       <p class="muted">${L("X and Pinterest go live here once those accounts are connected. Until then, copy:", "X আর Pinterest অ্যাকাউন্ট কানেক্ট হলে এখান থেকেই যাবে। ততদিন কপি করে দিন:")}</p>
       ${pfCopyRow("X", (c.x || "").replace("[Behance link]", links.behance || "[Behance link]"))}${pfCopyRow("Pinterest", c.pinterest)}${pfCopyRow("Instagram", c.instagram, true)}
     </div>
@@ -200,7 +201,7 @@ function pfOpen(n) {
         me.links = { ...(me.links || {}), behance: b, ...(dr ? { dribbble: dr } : {}), ...(fl ? { flickr: fl } : {}) };
         if (li) me.copy.linkedin = li;
       }, `portfolio: #${n} published`);
-      if (ok) { await pfRunJob("app"); toast(L("Saved. LinkedIn post goes into the queue in a minute.", "সেভ হয়েছে। এক মিনিটে LinkedIn পোস্ট queue-তে যাবে।")); closeSheet(); loadPortfolio(); }
+      if (ok) { await pfRunJob("app"); toast(L("Saved. The LinkedIn post goes out at the next autopost slot.", "সেভ হয়েছে। পরের autopost স্লটে LinkedIn পোস্ট যাবে।")); closeSheet(); loadPortfolio(); }
       busy(pub, false);
     };
     const ls = box.querySelector("#pfLiSave");
