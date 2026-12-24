@@ -1,5 +1,5 @@
 // Offline shell for the app. GitHub API calls are never cached.
-const CACHE = "brand-hub-v10";
+const CACHE = "brand-hub-v11";
 const SHELL = ["./", "index.html", "style.css", "i18n.js", "chart.umd.js", "js-yaml.min.js", "manifest.webmanifest", "fonts/Poppins-Bold.ttf",
   "js/core.js", "js/home.js", "js/brand.js", "js/ai.js", "js/meta.js", "js/sync.js", "js/me.js", "js/demo.js", "js/portfolio.js", "js/main.js",
   "icons/icon-192.png", "icons/icon-512.png"];

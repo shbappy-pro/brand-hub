@@ -127,7 +127,7 @@ function pfOpen(n) {
   const it = pfItem(S.pf, n); if (!it) return;
   const c = it.copy || {}, soc = it.social || {}, links = it.links || {}, web = (it.where || []).includes("dribbble");
   const liState = soc.linkedin === "posted" ? L(`posted ✅ ${soc.posted_on ? pfDay(soc.posted_on) : ""}`, `পোস্ট হয়েছে ✅ ${soc.posted_on ? pfDay(soc.posted_on) : ""}`)
-    : it.status === "published" ? L("goes out at the next LinkedIn autopost slot, with the Behance cover", "পরের LinkedIn autopost স্লটে Behance cover সহ যাবে")
+    : it.status === "published" ? L("goes out at the next LinkedIn autopost slot, with its cover", "পরের LinkedIn autopost স্লটে cover সহ যাবে")
     : L("after you mark it published", "Published চাপার পর");
   openSheet(`#${it.n} · ${it.title.split("·")[0].trim()}`, `
     <div class="row" style="margin-bottom:10px">${pfStatus(it)}<div class="sp"></div>${pfWhere(it)}</div>
@@ -159,6 +159,8 @@ function pfOpen(n) {
       <button class="btn pri" id="pfPub" style="margin-top:12px">${L("Mark published", "Published করুন")}</button>
     </div>` : ""}
 
+    <div class="card" style="margin:0 0 12px" id="pfImgs"><h4 style="margin:0 0 4px">🖼️ ${L("Images to post", "পোস্টের ছবি")}</h4><p class="muted" style="margin:0">${L("Loading…", "লোড হচ্ছে…")}</p></div>
+
     <div class="card" style="margin:0 0 12px">
       <h4 style="margin:0 0 8px">📣 ${L("Social posts", "সোশ্যাল পোস্ট")}</h4>
       <div class="muted" style="margin-bottom:8px">LinkedIn + Facebook/Instagram: ${esc(liState)}</div>
@@ -172,6 +174,7 @@ function pfOpen(n) {
     ${it.status === "published" ? "" : `<button class="btn sec" id="pfHold">${it.status === "held" ? L("Resume this project", "আবার চালু করুন") : L("Put on hold (skip reminders)", "স্থগিত রাখুন (রিমাইন্ডার বন্ধ)")}</button>`}
     ${pfCanEdit() ? "" : `<p class="muted">${L("Read only: connect your GitHub token in Me → Connections to make changes.", "শুধু দেখা যাবে: পরিবর্তনের জন্য আমি → কানেকশন-এ GitHub token দিন।")}</p>`}`,
   (box) => {
+    pfImages(n, box.querySelector("#pfImgs"));
     box.querySelectorAll("[data-copy]").forEach((b) => b.onclick = async () => {
       try { await navigator.clipboard.writeText(b.dataset.copy); toast(L("Copied", "কপি হয়েছে")); } catch (e) { toast(L("Copy failed, select and copy by hand.", "কপি হয়নি, হাতে সিলেক্ট করে কপি করুন।")); }
     });
@@ -213,6 +216,21 @@ function pfOpen(n) {
       busy(hold, false);
     };
   });
+}
+
+
+/* ---------- ready-made images: LinkedIn cover, Instagram carousel, Pinterest pins ---------- */
+async function pfImages(n, el) {
+  if (!el) return;
+  try {
+    S.pfAssets = S.pfAssets || await fetch(`portfolio/assets.json?v=${Date.now() >> 16}`).then((r) => r.json());
+    const a = S.pfAssets[String(n).padStart(2, "0")] || {};
+    const strip = (label, list, cls) => list && list.length ? `<div class="muted" style="margin:10px 0 6px">${esc(label)} · ${list.length}</div>
+      <div class="pfstrip">${list.map((p, i) => `<a href="portfolio/${p}" target="_blank" rel="noopener" download="${esc(`pf-${n}-${label.toLowerCase()}-${i + 1}.jpg`)}"><img loading="lazy" class="${cls}" src="portfolio/${p}" alt="${esc(label)} ${i + 1}"></a>`).join("")}</div>` : "";
+    el.innerHTML = `<h4 style="margin:0 0 4px">🖼️ ${L("Images to post", "পোস্টের ছবি")}</h4>
+      <p class="muted" style="margin:0">${L("Tap an image to open it full size, then save it.", "ছবিতে চাপ দিলে বড় করে খুলবে, সেখান থেকে সেভ করুন।")}</p>
+      ${strip("LinkedIn", a.cover ? [a.cover] : [], "w")}${strip("Instagram", a.instagram, "p")}${strip("Pinterest", a.pins, "p")}`;
+  } catch (e) { el.innerHTML = `<p class="muted">${L("Images could not load.", "ছবি লোড হয়নি।")}</p>`; }
 }
 
 /* ---------- reschedule everything that is not published ---------- */
