@@ -146,7 +146,7 @@ function pfOpen(n) {
       ${pfCopyRow("Title", c.behance_title)}${pfCopyRow("Tags", c.behance_tags)}${pfCopyRow("Categories", c.categories)}${pfCopyRow("Tools", c.tools)}${pfCopyRow("Description", c.behance_description, true)}
     </div>
     ${web ? `<div class="card" style="margin:0 0 12px">
-      <div class="row"><h4 class="sp" style="margin:0">Dribbble</h4><a class="btn sec small" target="_blank" rel="noopener" href="${links.dribbble || "https://dribbble.com/uploads/new"}">${links.dribbble ? L("View live", "লাইভ দেখুন") : L("Upload", "আপলোড")} ↗</a></div>
+      <div class="row"><h4 class="sp" style="margin:0">Dribbble</h4><a class="btn sec small" target="_blank" rel="noopener" href="${links.dribbble || (it.dribbble_draft ? `https://dribbble.com/uploads/${it.dribbble_draft}/edit` : "https://dribbble.com/uploads/new")}">${links.dribbble ? L("View live", "লাইভ দেখুন") : it.dribbble_draft ? L("Open draft", "ড্রাফট খুলুন") : L("Upload", "আপলোড")} ↗</a></div>
       ${pfCopyRow("Title", c.dribbble_title)}${pfCopyRow("Tags", c.dribbble_tags)}
       <p class="muted" style="margin:6px 0 0">${L("Images", "ছবি")}: Figma · ${esc(it.figma || "")}</p></div>` : ""}
 
