@@ -73,7 +73,12 @@
    "links": {
     "behance": "https://www.behance.net/gallery/260360513/MVPfy-Startup-Social-Media-Carousel-Design"
    },
-   "social": {},
+   "social": {
+    "linkedin": "posted",
+    "posted_on": "2026-12-24",
+    "facebook": true,
+    "instagram": true
+   },
    "reminded": "",
    "copy": {
     "behance_title": "MVPfy · Startup Social Media Carousel Design",
