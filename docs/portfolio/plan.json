@@ -113,7 +113,7 @@
    "status": "scheduled",
    "links": {},
    "social": {},
-   "reminded": "",
+   "reminded": "2026-12-29",
    "copy": {
     "behance_title": "The ETC · Brand Identity and Brand Guidelines",
     "behance_description": "Brand identity and brand guidelines for The ETC, a media agency in Chattogram, plus its sub-brands ETC Studio and ETC Language Club, the Jaad Show personal brand and a set of logos. Work includes logo system, colour, typography, stationery and a full brand book. Tools: Illustrator, Photoshop. Branding enquiries: shbappy.pro@gmail.com",
@@ -129,7 +129,8 @@
    },
    "figma": "Portfolio file, page _Behance Social (export), C01",
    "behance_ready": true,
-   "dribbble_draft": 28007603
+   "dribbble_draft": 28007603,
+   "issue": 1
   },
   {
    "n": 4,
